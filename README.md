@@ -16,6 +16,10 @@ python3 -m http.server -d site 8000  # http://localhost:8000
 The build stops with a Romanian message if a required field is empty, so a bad edit never replaces the live site.
 
 ## Publish
+Repository: https://github.com/Ion-Stefan/aris-expert-site. Live (hidden from search engines): https://ion-stefan.github.io/aris-expert-site/
+
+This folder is that repository's clone. Pages CMS saves are commits on GitHub, so run `git pull` before editing here.
+
 Every push to `main` (and so every save in Pages CMS) runs `.github/workflows/publica.yml`, which builds the site and publishes it on GitHub Pages (Settings → Pages → Source: GitHub Actions).
 
 ## Where the design comes from
