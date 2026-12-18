@@ -151,8 +151,8 @@ content:
     path: continut/acasa.json
     fields:
       - { name: h1, label: Titlul mare, type: string, required: true }
-      - { name: intro, label: Textul de lângă titlu, type: text, required: true }
-      - { name: foto_legenda, label: Textul de sub fotografie, type: string }
+      - { name: intro, label: Textul de sub titlu, type: text, required: true }
+      - { name: foto_legenda, label: Textul de pe fotografia din „Cum lucrăm”, type: string }
       - { name: cautare_titlu, label: Titlul căutării, type: string, required: true }
       - { name: cautare_intro, label: Textul de lângă căutare, type: text }
       - name: exemple

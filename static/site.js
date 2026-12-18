@@ -1,6 +1,26 @@
 /* Aris Expert: service finder, contact forms, map and table of contents. No backend. */
 (function () {
   'use strict';
+  var root = document.documentElement;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(.2,.7,.2,1)';
+
+  /* ---------- scroll reveals: .rv blocks and the children of .rv-s, one after another ---------- */
+  document.querySelectorAll('.rv-s').forEach(function (l) {
+    [].forEach.call(l.children, function (c, i) { c.style.setProperty('--i', i); });
+  });
+  var reveal = document.querySelectorAll('.rv, .rv-s');
+  if ('IntersectionObserver' in window && !still) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    reveal.forEach(function (el) { ro.observe(el); });
+  } else {
+    reveal.forEach(function (el) { el.classList.add('in'); });
+  }
+  root.classList.add('ok');
 
   /* ---------- service finder ---------- */
   var input = document.getElementById('q');
@@ -19,6 +39,9 @@
       return false;
     }
     function run() {
+      // remember where each row was, so rows can glide to their new place (FLIP)
+      var move = !still && list.animate;
+      if (move) rows.forEach(function (li) { li._top = li.hidden ? null : li.getBoundingClientRect().top; });
       var q = norm(input.value).split(/\s+/).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
       var shown = 0;
       rows.forEach(function (li) {
@@ -29,6 +52,12 @@
       rows.slice().sort(function (a, b) { return (b._score - a._score) || (a._i - b._i); })
         .forEach(function (li) { list.appendChild(li); });
       none.hidden = shown > 0;
+      if (move) rows.forEach(function (li) {
+        if (li.hidden) return;
+        var top = li.getBoundingClientRect().top;
+        if (li._top === null) li.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: EASE });
+        else if (li._top !== top) li.animate([{ transform: 'translateY(' + (li._top - top) + 'px)' }, { transform: 'none' }], { duration: 420, easing: EASE });
+      });
     }
     input.addEventListener('input', run);
     input.form.addEventListener('submit', function (e) {

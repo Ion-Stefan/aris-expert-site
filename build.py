@@ -88,6 +88,7 @@ def head(b, title, desc, up, path):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
 <link rel="stylesheet" href="{up}static/site.css">
+<script>document.documentElement.className+=" js"</script>
 </head>
 '''
 
@@ -105,7 +106,7 @@ def header(b, up, current):
 
 
 def footer(b, up):
-    return f'''<footer class="site"><div class="w">
+    return f'''<footer class="site"><div class="w rv">
 <div><p>{esc(b["firma"])}, CUI {esc(b["cui"])}</p><p>Sediu social: {esc(b["sediu_social"])}</p><p>Biroul: {esc(b["adresa"])}, {esc(b["oras"])}</p></div>
 <div><p>{esc(b["credite_foto"])}</p><p>{esc(b["nume"])} este un birou privat, fără legătură cu instituțiile vecine.</p></div>
 <div><p><a href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a></p><p><a href="mailto:{esc(b["email"])}">{esc(b["email"])}</a></p>{todo("Politica de confidențialitate: de adăugat înainte de lansare")}</div>
@@ -143,7 +144,7 @@ def write_section(sec, up, where):
         body = ''.join(f'<p>{inline(r, up)}</p>' for r in rows)
     anchor = re.sub(r'[^a-z0-9-]', '', (sec.get('ancora') or '').lower())
     ida = f' id="{anchor}"' if anchor else ''
-    cls = 'part hi' if sec.get('evidentiat') else 'part'
+    cls = 'part hi rv' if sec.get('evidentiat') else 'part rv'
     return f'<section class="{cls}"{ida}><h2>{esc(sec["titlu"])}</h2><div>{body}</div></section>'
 
 
@@ -166,30 +167,32 @@ def page_home(b, a, services, map_svg):
     tel2 = f'<br><a href="tel:{tel_href(b["telefon_2"])}">{esc(b["telefon_2"])}</a>' if b.get('telefon_2') else ''
     mail2 = f'<br><a href="mailto:{esc(b["email_2"])}">{esc(b["email_2"])}</a>' if b.get('email_2') else ''
     return head(b, a['titlu'], a['descriere'], up, '') + header(b, up, '') + f'''<main id="continut">
-<section>
-<div class="w open"><h1>{esc(a["h1"])}</h1>
-<div><p>{inline(a["intro"], up)}</p><a class="go" href="#servicii">Alegeți lucrarea</a> <a class="go alt" href="tel:{tel_href(b["telefon"])}">Sunați</a></div></div>
-<figure class="wide"><img src="static/foto/fatade-lat.jpg" width="1842" height="1035" alt="Trei clădiri istorice alăturate în Piața Ovidiu, Constanța" fetchpriority="high"><figcaption class="w">{esc(a.get("foto_legenda"))}</figcaption></figure>
+<section class="hero"><div class="t">
+<h1>{esc(a["h1"])}</h1>
+<p>{inline(a["intro"], up)}</p>
+<p class="cta"><a class="go" href="#servicii">Alegeți lucrarea</a> <a class="go alt" href="tel:{tel_href(b["telefon"])}">Sunați</a></p>
+<dl><div><dt>Telefon</dt><dd><a href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a></dd></div><div><dt>Program</dt><dd>{esc(b["program"])}</dd></div><div><dt>Lucrări</dt><dd><a href="#servicii">{len(services)} tipuri, fiecare cu pagina ei</a></dd></div></dl>
+</div><figure><img src="static/foto/marchiza.jpg" width="1500" height="1333" alt="Marchiză din fier forjat și sticlă deasupra unei uși de pe Strada Traian" fetchpriority="high"><figcaption class="card"><b>{esc(b["adresa"])}</b>{esc(b["oras"])}, {esc(b.get("reper"))}</figcaption></figure>
 </section>
 <section class="w finder" id="servicii">
-<div class="fhead"><div><h2>{esc(a["cautare_titlu"])}</h2><p>{inline(a.get("cautare_intro", ""), up)}</p></div>
+<div class="fhead rv"><div><h2>{esc(a["cautare_titlu"])}</h2><p>{inline(a.get("cautare_intro", ""), up)}</p></div>
 <form class="search" role="search" action="#servicii"><label for="q">Căutați lucrarea</label>
 <input id="q" type="search" autocomplete="off" placeholder="de exemplu: impozit pe clădire" aria-controls="lista">
 <p class="ex">De exemplu: {examples}</p></form></div>
-<ul class="list" id="lista">{rows}</ul>
+<ul class="list rv-s" id="lista">{rows}</ul>
 <p class="none" hidden aria-live="polite">Nu am găsit o lucrare potrivită. Sunați la <a href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a> sau scrieți-ne mai jos ce s-a întâmplat; vă spunem ce vi se potrivește.</p>
 </section>
-<section class="lucru" id="lucru"><img src="static/foto/marchiza.jpg" loading="lazy" width="1500" height="1333" alt="Marchiză din fier forjat și sticlă deasupra unei uși de pe Strada Traian"><div><h2>{esc(a["lucru_titlu"])}</h2>{lucru}<p><a href="despre/">Citiți prezentarea biroului</a></p></div></section>
+<section class="lucru rv" id="lucru"><figure><img src="static/foto/fatade-lat.jpg" loading="lazy" width="1842" height="1035" alt="Trei clădiri istorice alăturate în Piața Ovidiu, Constanța">{f'<figcaption>{esc(a["foto_legenda"])}</figcaption>' if a.get("foto_legenda") else ""}</figure><div><h2>{esc(a["lucru_titlu"])}</h2>{lucru}<p><a href="despre/">Citiți prezentarea biroului</a></p></div></section>
 <section class="w contact" id="contact">
-<div class="cdet"><h2>Contact</h2>
-<dl><div><dt>Telefon</dt><dd><a class="big" href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a>{tel2}</dd></div>
+<div class="cdet rv"><h2>Contact</h2>
+<dl class="rv-s"><div><dt>Telefon</dt><dd><a class="big" href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a>{tel2}</dd></div>
 <div><dt>E-mail</dt><dd><a href="mailto:{esc(b["email"])}">{esc(b["email"])}</a>{mail2}</dd></div>
 <div><dt>Adresa</dt><dd>{esc(b["adresa"])}, {esc(b["oras"])}<br>{esc(b.get("reper"))}</dd></div>
 <div><dt>Program</dt><dd>{esc(b["program"])}{todo(b.get("program_todo"), "span", "small")}</dd></div></dl>
 <p class="links"><a href="https://wa.me/{esc(b["whatsapp"])}">Scrieți pe WhatsApp</a><a href="{esc(b["harta_google"])}" target="_blank" rel="noopener">Deschideți în Google Maps</a></p></div>
-<div class="cmap"><div class="map">{map_svg}</div><ul class="near">{near_html}</ul></div>
+<div class="cmap rv"><div class="map">{map_svg}</div><ul class="near">{near_html}</ul></div>
 </section>
-<section class="w scrie" id="scrieti"><div><h2>Scrieți-ne</h2><p>Spuneți-ne pe scurt despre ce este vorba. Vă răspundem în timpul programului și vă spunem ce documente să pregătiți.</p></div>{form(b, services)}</section>
+<section class="w scrie rv" id="scrieti"><div><h2>Scrieți-ne</h2><p>Spuneți-ne pe scurt despre ce este vorba. Vă răspundem în timpul programului și vă spunem ce documente să pregătiți.</p></div>{form(b, services)}</section>
 </main>
 ''' + footer(b, up)
 
@@ -202,16 +205,16 @@ def page_service(b, s, services, by_slug):
     docs = [d for d in s.get('documente') or [] if str(d).strip()]
     if docs:
         parts.append(write_section({'titlu': 'Ce documente pregătiți', 'tip': 'lista', 'randuri': docs}, up, where))
-    parts.append(f'<section class="part"><h2>Ce primiți</h2><div><p>{inline(s["primiti"], up)}</p></div></section>')
+    parts.append(f'<section class="part rv"><h2>Ce primiți</h2><div><p>{inline(s["primiti"], up)}</p></div></section>')
     parts.append(write_section({'titlu': 'Cum lucrăm', 'tip': 'pasi', 'randuri': b.get('pasi') or []}, up, where))
     qa = [q for q in s.get('intrebari') or [] if str(q.get('intrebare') or '').strip()]
     if qa:
         items = ''.join(f'<details><summary>{esc(q["intrebare"])}</summary><p>{inline(q.get("raspuns"), up)}</p></details>' for q in qa)
-        parts.append(f'<section class="part"><h2>Întrebări frecvente</h2><div class="faq">{items}</div></section>')
+        parts.append(f'<section class="part rv"><h2>Întrebări frecvente</h2><div class="faq">{items}</div></section>')
     related = [by_slug[x] for x in s.get('legate') or [] if x in by_slug and x != s['slug']]
     rel = ''
     if related:
-        rel = '<section class="w rel"><h2>Alte lucrări</h2><ul class="list small">' + ''.join(
+        rel = '<section class="w rel"><h2>Alte lucrări</h2><ul class="list small rv-s">' + ''.join(
             f'<li><a href="../{r["slug"]}/"><b>{esc(r["nume"])}</b><span>{esc(r["pentru"])}</span><i aria-hidden="true">→</i></a></li>'
             for r in related) + '</ul></section>'
     return head(b, s.get('titlu') or s['nume'], s.get('descriere') or s['intro'], up, s['slug'] + '/') + header(b, up, 'servicii') + f'''<main id="continut">
@@ -220,7 +223,7 @@ def page_service(b, s, services, by_slug):
 <aside class="box"><h2>Onorariu</h2><p>{inline(s["onorariu"], up)}</p>{todo(s.get("onorariu_de_completat"))}
 <p class="call"><a class="big" href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a><a href="https://wa.me/{esc(b["whatsapp"])}">WhatsApp</a> · <a href="mailto:{esc(b["email"])}">E-mail</a></p></aside></div>
 <div class="w parts">{"".join(parts)}</div>
-<section class="w scrie" id="scrieti"><div><h2>Spuneți-ne despre ce este vorba</h2><p>Vă răspundem în timpul programului, {esc(b["program"])}, și vă spunem ce documente să pregătiți.</p></div>{form(b, services, s["nume"])}</section>
+<section class="w scrie rv" id="scrieti"><div><h2>Spuneți-ne despre ce este vorba</h2><p>Vă răspundem în timpul programului, {esc(b["program"])}, și vă spunem ce documente să pregătiți.</p></div>{form(b, services, s["nume"])}</section>
 {rel}
 </main>
 ''' + footer(b, up)
@@ -250,12 +253,12 @@ def page_about(b, d, services):
 <section class="cover"><h1>{esc(d["h1"])}</h1><p>{inline(d["intro"], up)}</p></section>
 <nav class="toc" aria-label="Cuprins"><ol>{toc_html}</ol><a class="t" href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a><a href="mailto:{esc(b["email"])}">E-mail</a></nav>
 <div class="body">
-<section id="introducere"><h2>1. Introducere</h2>{intro}</section>
-<section id="lucrari"><h2>2. Lucrări</h2><table><caption>Tabelul 1. Lucrările biroului. Fiecare are o pagină cu documentele necesare și onorariul.</caption><thead><tr><th>Lucrarea</th><th>Pentru</th><th>Ce primiți</th></tr></thead><tbody>{table}</tbody></table></section>
-<section id="intrebari"><h2>3. Întrebări și răspunsuri</h2>{obs}</section>
-<section id="cum"><h2>4. Cum lucrăm</h2>{steps}</section>
-<section id="concluzii"><h2>5. Concluzii</h2>{concl}</section>
-<section id="anexa"><h2>Anexă. Solicitare de lucrare</h2>{form(b, services)}</section>
+<section id="introducere" class="rv"><h2>1. Introducere</h2>{intro}</section>
+<section id="lucrari" class="rv"><h2>2. Lucrări</h2><table><caption>Tabelul 1. Lucrările biroului. Fiecare are o pagină cu documentele necesare și onorariul.</caption><thead><tr><th>Lucrarea</th><th>Pentru</th><th>Ce primiți</th></tr></thead><tbody>{table}</tbody></table></section>
+<section id="intrebari" class="rv"><h2>3. Întrebări și răspunsuri</h2>{obs}</section>
+<section id="cum" class="rv"><h2>4. Cum lucrăm</h2>{steps}</section>
+<section id="concluzii" class="rv"><h2>5. Concluzii</h2>{concl}</section>
+<section id="anexa" class="rv"><h2>Anexă. Solicitare de lucrare</h2>{form(b, services)}</section>
 </div>
 </main>
 ''' + footer(b, up)
