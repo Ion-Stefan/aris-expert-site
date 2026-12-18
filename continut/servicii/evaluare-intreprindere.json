@@ -1,0 +1,74 @@
+{
+  "ordine": 3,
+  "slug": "evaluare-intreprindere",
+  "nume": "Evaluarea întreprinderilor",
+  "scurt": "Firme, părți sociale, acțiuni.",
+  "pentru": "Un asociat iese, vindeți firma, intră un investitor",
+  "cuvinte": "firma firme intreprindere intreprinderi societate srl sa parti sociale actiuni actionar asociat asociati retragere excludere cesiune vanzare investitor fuziune divizare mostenire partaj valoare firma",
+  "titlu": "Evaluare firmă și părți sociale în Constanța | Aris Expert",
+  "descriere": "Un asociat se retrage, vindeți firma sau intră un investitor. Cum se stabilește valoarea, ce documente trebuie și ce primiți.",
+  "h1": "Evaluarea întreprinderilor",
+  "intro": "Capitalul social scris în acte nu arată cât valorează firma. O societate cu un capital mic poate valora milioane, iar una cu utilaje și clădiri poate valora mai puțin decât datoriile ei.",
+  "de_completat": "",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "Un asociat se retrage sau este exclus.",
+        "Vindeți firma sau o parte din ea.",
+        "Intră un investitor.",
+        "Firma face parte dintr-un partaj sau dintr-o moștenire.",
+        "Asociații nu se înțeleg asupra prețului."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Ce influențează valoarea",
+      "tip": "lista",
+      "randuri": [
+        "**Ce deține:** clădiri, utilaje, stocuri, la valoarea lor reală.",
+        "**Ce datorează:** credite, furnizori, taxe, litigii.",
+        "**Ce câștigă:** profitul care poate continua și după plecarea unui asociat.",
+        "**De cine depinde:** dacă un singur client sau un singur om aduce tot venitul, riscul crește."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "O discuție mai bună între asociați",
+      "tip": "paragrafe",
+      "randuri": [
+        "Încercați să conveniți dinainte trei lucruri: cine face evaluarea, la ce dată se stabilește valoarea și cum se plătește partea celui care pleacă. Multe conflicte pornesc de la dată, nu de la calcul.",
+        "Pentru actul de cesiune, pentru retragere sau pentru un proces aveți nevoie și de un avocat. Noi stabilim cifra și explicăm cum am ajuns la ea."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "situațiile financiare din ultimii trei ani",
+    "o balanță recentă",
+    "actul constitutiv, la zi",
+    "lista mijloacelor fixe",
+    "contractele importante, creditele și litigiile în curs"
+  ],
+  "primiti": "Un raport de evaluare a firmei sau a părților sociale, cu metodele folosite și calculul explicat.",
+  "onorariu": "Depinde de mărimea firmei, de câte activități are și de cât de bine este ținută evidența.",
+  "onorariu_de_completat": "Preț orientativ: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Putem folosi capitalul social ca valoare?",
+      "raspuns": "Nu. Capitalul social este suma depusă la înființare și de cele mai multe ori nu mai are legătură cu ce valorează firma azi."
+    },
+    {
+      "intrebare": "Evaluarea ține loc de acordul asociaților?",
+      "raspuns": "Nu. Vă dă un număr pe care îl puteți susține. Acordul și actele le stabiliți cu avocatul."
+    }
+  ],
+  "legate": [
+    "evaluare-imobiliara",
+    "expertize-contabile"
+  ]
+}

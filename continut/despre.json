@@ -1,0 +1,52 @@
+{
+  "titlu": "Despre biroul Aris Expert, Constanța",
+  "descriere": "Cine suntem, ce lucrări facem și cum lucrăm, scris în forma unui raport: întrebări, răspunsuri, concluzii.",
+  "h1": "Raport privind activitatea biroului Aris Expert",
+  "intro": "Întocmit pentru cei care au nevoie de o evaluare, o expertiză, un audit sau o opinie fiscală și vor să știe cu cine stau de vorbă.",
+  "introducere": [
+    {
+      "text": "Subscrisa, Aris Expert S.R.L., cu biroul în Constanța, efectuează evaluări, expertize contabile și tehnice, audit, consultanță fiscală, lichidări și studii de fezabilitate.",
+      "nota": "Biroul: Str. Traian nr. 35B, etaj 2, lângă Palatul de Justiție. CUI 49454557. Sediu social: Str. Dezrobirii nr. 120, Constanța."
+    },
+    {
+      "text": "Beneficiarii sunt firme, avocați, persoane fizice și instituții care au nevoie de o constatare scrisă, nu de o părere spusă la telefon.",
+      "nota": ""
+    },
+    {
+      "text": "Am scris această pagină în forma în care scriem rapoartele: întrebarea, răspunsul, apoi temeiul. Dacă vă e ușor să o citiți, vă va fi ușor și cu raportul.",
+      "nota": ""
+    }
+  ],
+  "obiective": [
+    {
+      "intrebare": "Să se stabilească diferența dintre o expertiză judiciară și una extrajudiciară.",
+      "raspuns": "Pe prima o încuviințează instanța, care stabilește și obiectivele. Pe a doua o comandați dumneavoastră, înainte de proces sau în locul lui. Metoda de lucru este aceeași; diferă cine pune întrebările.",
+      "nota": "Numirea expertului și obiectivele: Codul de procedură civilă, art. 330 și 331."
+    },
+    {
+      "intrebare": "Să se arate dacă partea poate avea propriul expert.",
+      "raspuns": "Da. Cu încuviințarea instanței, un expert ales de parte participă în calitate de consilier: dă relații, formulează întrebări și observații și poate întocmi un raport separat.",
+      "nota": "Codul de procedură civilă, art. 330 alin. (5)."
+    },
+    {
+      "intrebare": "Să se precizeze cum se stabilește onorariul.",
+      "raspuns": "După ce vedem documentele. Contează volumul actelor, perioada analizată și ce ni se cere. Primiți suma în scris înainte de a începe. La expertiza judiciară, onorariul îl stabilește instanța.",
+      "nota": ""
+    },
+    {
+      "intrebare": "Să se determine ce se întâmplă dacă cifrele nu vă avantajează.",
+      "raspuns": "Vi le spunem oricum, înainte să le aflați de la partea adversă. Un raport scris ca să placă nu rezistă la prima întrebare.",
+      "nota": ""
+    },
+    {
+      "intrebare": "Să se arate ce se întâmplă cu documentele primite.",
+      "raspuns": "Le folosim numai pentru lucrarea pentru care ni le-ați dat. Experții contabili și evaluatorii sunt obligați să păstreze secretul profesional.",
+      "nota": ""
+    }
+  ],
+  "concluzii": [
+    "Dacă știți ce lucrare vă trebuie, alegeți-o din tabelul de la punctul 2 și citiți ce documente să pregătiți.",
+    "Dacă nu știți, sunați sau scrieți-ne pe scurt ce s-a întâmplat. Vă spunem ce lucrare vi se potrivește.",
+    "Dacă lucrarea nu ține de competența noastră, vă spunem de la început și vă îndrumăm către cine trebuie."
+  ]
+}

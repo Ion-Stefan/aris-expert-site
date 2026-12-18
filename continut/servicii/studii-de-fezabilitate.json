@@ -1,0 +1,63 @@
+{
+  "ordine": 9,
+  "slug": "studii-de-fezabilitate",
+  "nume": "Studii de fezabilitate",
+  "scurt": "Merită investiția? Costuri, venituri, finanțare.",
+  "pentru": "Credit pentru investiții, fonduri, investitori",
+  "cuvinte": "studiu studii fezabilitate investitie investitii proiect plan afaceri business finantare fonduri europene pnrr credit banca investitor rentabilitate profit cash flow",
+  "titlu": "Studii de fezabilitate pentru investiții și finanțare, Constanța | Aris Expert",
+  "descriere": "Costurile, veniturile și finanțarea unei investiții, pentru bancă, finanțator sau asociați. Ce cuprinde studiul și ce pregătiți.",
+  "h1": "Studii de fezabilitate",
+  "intro": "Un studiu de fezabilitate arată dacă o investiție se susține: cât costă, ce venituri aduce, cum se finanțează și ce se întâmplă dacă lucrurile merg mai prost decât ați sperat. Îl cer băncile, finanțatorii și programele cu fonduri, dar este util și când decideți singur.",
+  "de_completat": "De confirmat de birou: doar partea economică sau și partea tehnică",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "Cereți un credit pentru o investiție.",
+        "Aplicați la un program de finanțare.",
+        "Aduceți un investitor sau un asociat nou.",
+        "Vreți să știți dacă merită, înainte să semnați."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Ce cuprinde",
+      "tip": "lista",
+      "randuri": [
+        "costul investiției și calendarul ei",
+        "veniturile și cheltuielile estimate",
+        "fluxul de numerar și cum se rambursează finanțarea",
+        "indicatorii de rentabilitate",
+        "scenarii: ce se întâmplă dacă vânzările sunt mai mici sau costurile mai mari"
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "descrierea proiectului",
+    "ofertele pentru echipamente sau lucrări",
+    "situațiile financiare ale firmei",
+    "cerințele finanțatorului sau ghidul programului"
+  ],
+  "primiti": "Un studiu scris, cu calculele explicate, în forma cerută de finanțator.",
+  "onorariu": "Depinde de mărimea proiectului și de cerințele finanțatorului.",
+  "onorariu_de_completat": "Preț orientativ: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Studiul garantează finanțarea?",
+      "raspuns": "Nu. Arată, cu cifre, dacă proiectul se susține. Decizia aparține finanțatorului."
+    },
+    {
+      "intrebare": "Puteți lucra după ghidul programului meu?",
+      "raspuns": "Da. Trimiteți-ne ghidul de la început, ca studiul să aibă structura cerută."
+    }
+  ],
+  "legate": [
+    "evaluare-intreprindere",
+    "audit"
+  ]
+}

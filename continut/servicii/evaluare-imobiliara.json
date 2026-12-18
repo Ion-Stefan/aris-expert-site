@@ -1,0 +1,77 @@
+{
+  "ordine": 1,
+  "slug": "evaluare-imobiliara",
+  "nume": "Evaluarea proprietăților imobiliare",
+  "scurt": "Apartamente, case, terenuri, spații comerciale, hale.",
+  "pentru": "Impozitul pe clădiri, credit, vânzare, moștenire, partaj",
+  "cuvinte": "evaluare evaluator imobil imobiliara imobiliare proprietate casa case apartament apartamente teren terenuri spatiu spatii comercial magazin birou hala hale depozit cladire cladiri impozit impozitul impozitare spit taxe locale credit banca ipoteca garantie vanzare cumparare mostenire succesiune partaj notar divort aport",
+  "titlu": "Evaluare imobiliară în Constanța: case, terenuri, spații | Aris Expert",
+  "descriere": "Rapoarte de evaluare pentru impozitul pe clădiri, vânzare, partaj, succesiune, credit sau aport. Ce acte pregătiți și cum se stabilește onorariul.",
+  "h1": "Evaluarea proprietăților imobiliare",
+  "intro": "Facem rapoarte de evaluare pentru apartamente, case, terenuri, spații comerciale și clădiri de birouri sau de producție. Prima întrebare este la ce folosiți raportul, pentru că de scop depind metoda și conținutul lui.",
+  "de_completat": "",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "**Impozitul pe clădiri.** Vedeți mai jos, dacă ați primit notificare de la SPIT.",
+        "**Partaj sau succesiune:** o valoare de la care să porniți discuția, la notar sau la instanță.",
+        "**Vânzare sau cumpărare:** un reper față de prețul cerut.",
+        "**Credit:** întrebați întâi banca. Multe acceptă numai evaluatori de pe lista lor.",
+        "**Aport la capital:** o proprietate adusă într-o firmă."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Evaluare pentru impozitul pe clădiri",
+      "tip": "paragrafe",
+      "randuri": [
+        "SPIT Constanța a notificat proprietarii de clădiri nerezidențiale sau mixte, firme și persoane fizice, pentru care trec cinci ani de la ultima evaluare. Raportul se depune împreună cu declarația **până la 31 martie 2027**.",
+        "Fără raport, impozitul se calculează cu 5% pentru firme și cu 2% pentru persoanele fizice, în locul cotei stabilite de Consiliul Local.",
+        "Trimiteți-ne notificarea și ultima decizie de impunere. Vă spunem ce e de comparat înainte să comandați lucrarea, pentru că valoarea nouă poate fi și mai mare decât cea veche."
+      ],
+      "evidentiat": true,
+      "ancora": "impozit"
+    },
+    {
+      "titlu": "De ce o evaluare online nu ajunge",
+      "tip": "paragrafe",
+      "randuri": [
+        "Un calculator online folosește adresa și suprafața. Nu vede starea clădirii, lucrările fără acte, vecinătățile sau o problemă din cartea funciară. Este bun ca reper, dar nu ține loc de un raport semnat."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "actul de proprietate",
+    "extrasul de carte funciară",
+    "planul cadastral sau releveul",
+    "certificatul de performanță energetică, dacă există",
+    "autorizațiile pentru lucrările făcute la clădire",
+    "pentru impozitare: notificarea SPIT și ultima decizie de impunere"
+  ],
+  "primiti": "Un raport de evaluare semnat, cu valoarea la o dată precisă și scopul pentru care a fost făcut.",
+  "onorariu": "Depinde de tipul și suprafața proprietății, de scopul raportului și de cât de complete sunt actele. Nu este un procent din valoarea proprietății.",
+  "onorariu_de_completat": "Preț orientativ pentru apartament, casă, teren și spațiu comercial: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Puteți scrie o valoare mai mare sau mai mică?",
+      "raspuns": "Nu. Ne puteți arăta însă tot ce influențează valoarea: renovări, contracte de închiriere, defecte."
+    },
+    {
+      "intrebare": "Cât timp este valabil raportul?",
+      "raspuns": "Raportul arată valoarea la o anumită dată. Cine îl cere, banca sau instituția, poate avea propria limită de vechime."
+    },
+    {
+      "intrebare": "Pot folosi pentru impozit raportul făcut pentru bancă?",
+      "raspuns": "Nu vă bazați pe asta. Evaluarea pentru impozitare se face după reguli proprii, iar scopul raportului contează."
+    }
+  ],
+  "legate": [
+    "evaluare-intreprindere",
+    "evaluare-bunuri-mobile"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "ordine": 5,
+  "slug": "expertize-contabile",
+  "nume": "Expertize contabile",
+  "scurt": "Judiciare, extrajudiciare și ca expert al părții.",
+  "pentru": "Procese, datorii între firme, asociați, prejudicii, salarii",
+  "cuvinte": "expertiza expertize contabila contabile contabil judiciara extrajudiciara instanta proces dosar tribunal judecatorie obiective expert consilier parte prejudiciu datorii datorie facturi penalitati asociati lipsa lipsuri gestiune salarii salariale asociatia proprietari bani",
+  "titlu": "Expertiză contabilă judiciară și extrajudiciară, Constanța | Aris Expert",
+  "descriere": "Expertul numit și expertul părții, ce acte pregătiți, cine plătește și ce faceți dacă nu sunteți de acord cu raportul.",
+  "h1": "Expertize contabile",
+  "intro": "Când o instanță are de lămurit o problemă de contabilitate, cere părerea unui expert contabil. El răspunde în scris la întrebările stabilite de judecător, numite obiective. Puteți cere o expertiză și fără proces, ca să știți cum stați.",
+  "de_completat": "",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "facturi și penalități contestate",
+        "prejudicii și lipsuri în gestiune",
+        "neînțelegeri între asociați",
+        "drepturi salariale",
+        "contestarea unei decizii de impunere",
+        "datorii la asociația de proprietari"
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Expertul numit și expertul părții",
+      "tip": "paragrafe",
+      "randuri": [
+        "Părțile se pot înțelege asupra unui expert. Dacă nu se înțeleg, instanța îl alege prin tragere la sorți, de pe lista oficială.",
+        "Pe lângă expertul numit, fiecare parte poate avea un expert propriu, consilier, dacă instanța îl încuviințează. El participă la lucrare, pune întrebări și poate face observații separate.",
+        "Fără proces, o expertiză extrajudiciară vă arată dinainte ce spun actele. Ajută la negociere sau la pregătirea unui dosar."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "încheierea cu obiectivele, dacă există",
+    "cererea de chemare în judecată și întâmpinarea",
+    "contractele, facturile și extrasele de cont în discuție",
+    "fișele de cont și balanțele pentru perioada analizată"
+  ],
+  "primiti": "Un raport de expertiză, cu răspuns la fiecare obiectiv și cu documentele pe care se sprijină.",
+  "onorariu": "La expertiza judiciară, instanța stabilește onorariul și partea care îl avansează. La cea extrajudiciară, depinde de volumul actelor și de perioada analizată, iar suma o primiți în scris înainte de a începe.",
+  "onorariu_de_completat": "Preț orientativ pentru lucrările extrajudiciare: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Nu sunt de acord cu raportul. Ce pot face?",
+      "raspuns": "Puteți cere lămuriri sau completări și, dacă există motive, o nouă expertiză. Arătați exact ce calcul sau ce document credeți că e greșit. „Nu sunt de acord” nu este suficient."
+    },
+    {
+      "intrebare": "Expertul poate spune cine are dreptate?",
+      "raspuns": "Nu. El lămurește calculele și documentele. Dreptatea o stabilește judecătorul."
+    }
+  ],
+  "legate": [
+    "consultanta-fiscala",
+    "audit"
+  ]
+}

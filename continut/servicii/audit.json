@@ -1,0 +1,69 @@
+{
+  "ordine": 7,
+  "slug": "audit",
+  "nume": "Audit",
+  "scurt": "Audit financiar, audit intern, verificări la cumpărarea unei firme.",
+  "pentru": "Obligație legală, bancă, asociați, cumpărarea unei firme",
+  "cuvinte": "audit auditor financiar intern situatii financiare bilant obligatoriu verificare due diligence cumparare cumpar firma banca finantare fonduri europene asociati investitor",
+  "titlu": "Audit financiar și audit intern în Constanța | Aris Expert",
+  "descriere": "Când este auditul obligatoriu, când este util și ce pregătiți înainte de prima discuție.",
+  "h1": "Audit",
+  "intro": "Auditul financiar este verificarea independentă a situațiilor financiare ale firmei. Unele firme sunt obligate să îl facă, altele îl cer pentru bancă, pentru asociați sau înaintea unei vânzări.",
+  "de_completat": "",
+  "sectiuni": [
+    {
+      "titlu": "Sunteți obligat?",
+      "tip": "paragrafe",
+      "randuri": [
+        "Depinde de trei cifre: totalul activelor, cifra de afaceri netă și numărul mediu de salariați. Obligația apare, în general, când depășiți două dintre cele trei limite, doi ani la rând. Unele firme sunt auditate indiferent de mărime.",
+        "Trimiteți-ne cele trei cifre pentru ultimii doi ani și vă spunem dacă intrați sub obligație."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Când este util și fără obligație",
+      "tip": "lista",
+      "randuri": [
+        "**Cumpărați o firmă** și vreți să știți ce datorii vin cu ea.",
+        "**Sunteți asociat, dar nu administrați** și vreți o verificare independentă.",
+        "**Banca sau finanțatorul** cere situații financiare auditate.",
+        "**Aveți un proiect cu fonduri**, iar contractul cere un raport de audit."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Independența",
+      "tip": "paragrafe",
+      "randuri": [
+        "Auditorul nu poate verifica propria muncă. Dacă v-am ținut contabilitatea sau v-am făcut anumite evaluări, s-ar putea să nu putem face și auditul. Verificăm asta la început."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "balanțele și situațiile financiare din ultimii doi ani",
+    "actul constitutiv și hotărârile asociaților",
+    "listele de inventar",
+    "contractele de credit și litigiile în curs"
+  ],
+  "primiti": "Un raport de audit sau un raport de constatări, după tipul lucrării.",
+  "onorariu": "Depinde de mărimea firmei, de numărul de tranzacții și de cât de bine este ținută evidența.",
+  "onorariu_de_completat": "Preț orientativ pe exercițiu financiar: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Când să vă căutăm?",
+      "raspuns": "Înainte de închiderea anului, nu în luna în care se depune bilanțul. Auditorul poate avea nevoie să participe, de exemplu, la inventar."
+    },
+    {
+      "intrebare": "Am nevoie de un audit complet?",
+      "raspuns": "Nu întotdeauna. Vă spunem ce lucrare vi se potrivește, ca să nu plătiți un audit complet când ajunge o verificare mai mică."
+    }
+  ],
+  "legate": [
+    "expertize-contabile",
+    "consultanta-fiscala"
+  ]
+}

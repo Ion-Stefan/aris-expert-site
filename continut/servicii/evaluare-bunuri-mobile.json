@@ -1,0 +1,61 @@
+{
+  "ordine": 2,
+  "slug": "evaluare-bunuri-mobile",
+  "nume": "Evaluarea bunurilor mobile",
+  "scurt": "Utilaje, echipamente, vehicule, mobilier, stocuri.",
+  "pentru": "Garanții, aport, vânzarea activelor, lichidare, partaj",
+  "cuvinte": "bunuri mobile bun utilaj utilaje echipament echipamente masina masini auto autoturism autovehicul vehicul vehicule camion flota stoc stocuri marfa mobilier aparatura linie productie garantie gaj leasing aport lichidare executare asigurare partaj vanzare active",
+  "titlu": "Evaluare utilaje, echipamente și vehicule în Constanța | Aris Expert",
+  "descriere": "Evaluarea bunurilor mobile pentru garanții, aport la capital, vânzare, lichidare sau partaj. Ce documente pregătiți și cum lucrăm.",
+  "h1": "Evaluarea bunurilor mobile",
+  "intro": "Evaluăm bunuri care se pot muta: utilaje și linii de producție, echipamente, vehicule, mobilier, stocuri. Valoarea depinde de starea bunului, de piața pentru bunuri asemănătoare și de motivul pentru care aveți nevoie de raport.",
+  "de_completat": "",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "Garantați un credit cu utilaje sau vehicule.",
+        "Aduceți bunuri ca aport la capitalul unei firme.",
+        "Vindeți activele unei firme sau o închideți.",
+        "Împărțiți bunuri la partaj sau la succesiune.",
+        "Asigurați bunuri și vreți o valoare actuală."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "De ce nu ajunge valoarea din contabilitate",
+      "tip": "paragrafe",
+      "randuri": [
+        "Contabilitatea arată cât a costat bunul, minus amortizarea. Nu arată cât s-ar obține pe el azi. Un utilaj complet amortizat poate valora încă mult, iar unul nou poate valora mai puțin decât prețul plătit."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "lista bunurilor, cu anul de fabricație și seria",
+    "facturile de achiziție sau actele de proprietate",
+    "certificatele de înmatriculare, pentru vehicule",
+    "fișele mijloacelor fixe din contabilitate",
+    "documentele despre reparații și starea tehnică"
+  ],
+  "primiti": "Un raport de evaluare cu valoarea fiecărui bun sau a lotului, după cum ne cereți.",
+  "onorariu": "Depinde de numărul de bunuri, de locul în care se află și de cât de ușor se găsesc comparații pe piață.",
+  "onorariu_de_completat": "Preț orientativ: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Trebuie să vedeți bunurile?",
+      "raspuns": "De regulă, da. Starea reală contează mai mult decât anul de fabricație. Stabilim împreună cum și unde facem inspecția."
+    },
+    {
+      "intrebare": "Puteți evalua tot inventarul unei firme?",
+      "raspuns": "Da. Pentru multe bunuri mici putem lucra pe loturi, ca lucrarea să nu coste mai mult decât valoarea lor."
+    }
+  ],
+  "legate": [
+    "evaluare-intreprindere",
+    "lichidari"
+  ]
+}

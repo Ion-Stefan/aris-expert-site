@@ -1,0 +1,73 @@
+{
+  "ordine": 8,
+  "slug": "consultanta-fiscala",
+  "nume": "Consultanță fiscală",
+  "scurt": "Opinii scrise, inspecții ANAF, contestații.",
+  "pentru": "Inspecție ANAF, decizie de impunere, schimbări în firmă",
+  "cuvinte": "consultanta consultant fiscala fiscal taxe taxa impozit impozite anaf inspectie control aviz decizie impunere contestatie contest tva spv notificare conformare dividende restructurare amenda",
+  "titlu": "Consultanță fiscală, inspecții ANAF și contestații, Constanța | Aris Expert",
+  "descriere": "Opinii scrise înainte de o decizie, pregătirea inspecției fiscale și contestarea deciziei de impunere. Ce acte aduceți.",
+  "h1": "Consultanță fiscală",
+  "intro": "Cel mai ieftin moment pentru o întrebare fiscală este înaintea semnăturii. Al doilea este înainte să vină inspecția. Lucrăm și după, la punctul de vedere și la contestație.",
+  "de_completat": "",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "Schimbați structura firmei, vindeți ceva important sau plătiți dividende.",
+        "Ați primit avizul de inspecție fiscală.",
+        "Ați primit proiectul de raport de inspecție.",
+        "Ați primit o decizie de impunere. Contestația are un termen strict, calculat de la comunicare: notați data și sunați imediat.",
+        "Ați primit o notificare de conformare de la ANAF."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Ați primit avizul de inspecție",
+      "tip": "pasi",
+      "randuri": [
+        "Citiți ce impozite și ce perioadă se verifică.",
+        "Strângeți declarațiile, balanțele și contractele din perioada aceea.",
+        "Verificați diferențele dintre declarații și contabilitate înainte să le găsească inspectorii.",
+        "Stabiliți cine vorbește cu echipa de inspecție și cine predă documentele.",
+        "Păstrați o listă cu tot ce ați predat și data."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Când aveți nevoie și de avocat",
+      "tip": "paragrafe",
+      "randuri": [
+        "Pentru partea fiscală și contabilă lucrăm noi. Pentru proces, suspendare sau un dosar penal aveți nevoie de avocat. Putem lucra împreună cu avocatul dumneavoastră."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "avizul, decizia de impunere sau raportul de inspecție primit",
+    "dovada datei de comunicare: plicul, confirmarea sau mesajul din SPV",
+    "declarațiile și balanțele din perioada verificată",
+    "contractele în discuție"
+  ],
+  "primiti": "O opinie scrisă, cu temeiul legal, sau o contestație fundamentată.",
+  "onorariu": "Depinde de întrebare și de volumul documentelor. Pentru o opinie scrisă primiți prețul înainte de a începe.",
+  "onorariu_de_completat": "Preț orientativ: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Merită să contest?",
+      "raspuns": "Nu întotdeauna. Dacă suma e corectă, vă spunem, ca să nu plătiți degeaba pentru o contestație."
+    },
+    {
+      "intrebare": "Contestația oprește plata?",
+      "raspuns": "Nu automat. Întrebați despre suspendare și despre costul ei înainte de a decide."
+    }
+  ],
+  "legate": [
+    "expertize-contabile",
+    "audit"
+  ]
+}

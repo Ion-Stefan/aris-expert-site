@@ -1,0 +1,63 @@
+{
+  "ordine": 6,
+  "slug": "lichidari",
+  "nume": "Lichidări",
+  "scurt": "Închiderea unei firme prin dizolvare și lichidare.",
+  "pentru": "Închiderea firmei, asociați care nu mai continuă",
+  "cuvinte": "lichidare lichidari lichidator inchidere inchiderea inchid firma firmei dizolvare radiere radiez faliment insolventa bilant asociati",
+  "titlu": "Lichidarea și închiderea unei firme în Constanța | Aris Expert",
+  "descriere": "Dizolvare, lichidare și radiere: cum se închide corect o firmă, ce documente pregătiți și ce se întâmplă cu bunurile și datoriile.",
+  "h1": "Lichidări",
+  "intro": "Când asociații hotărăsc să închidă firma, aceasta trece prin dizolvare și lichidare: se face inventarul, se încasează ce i se datorează, se plătesc datoriile, iar ce rămâne se împarte între asociați. Abia apoi firma poate fi radiată.",
+  "de_completat": "De confirmat de birou: lichidări voluntare, judiciare sau ambele",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "Firma nu mai are activitate și vreți să o închideți corect.",
+        "Asociații hotărăsc să nu mai continue.",
+        "Firma are încă bunuri, sume de încasat sau datorii de rezolvat."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Cum se desfășoară",
+      "tip": "pasi",
+      "randuri": [
+        "Asociații hotărăsc dizolvarea și numesc lichidatorul.",
+        "Se face inventarul și situația de la începutul lichidării.",
+        "Se vând bunurile, se încasează creanțele și se plătesc datoriile.",
+        "Se întocmește bilanțul de lichidare și se împarte ce rămâne.",
+        "Se cere radierea firmei de la Registrul Comerțului."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "actul constitutiv, la zi",
+    "ultimele situații financiare și o balanță recentă",
+    "lista bunurilor, a sumelor de încasat și a datoriilor",
+    "contractele încă în derulare",
+    "certificatul de atestare fiscală"
+  ],
+  "primiti": "Lichidarea dusă la capăt, cu bilanțul de lichidare și actele pentru radiere.",
+  "onorariu": "Depinde de câte bunuri și datorii are firma și de cât durează lichidarea.",
+  "onorariu_de_completat": "Preț orientativ: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Pot închide firma dacă are datorii?",
+      "raspuns": "Datoriile trebuie rezolvate înainte de radiere. Dacă firma nu le poate plăti, poate fi nevoie de altă procedură. Vă spunem asta de la început."
+    },
+    {
+      "intrebare": "Cât durează?",
+      "raspuns": "Depinde de bunuri și de datorii. După ce vedem actele, primiți o estimare în scris."
+    }
+  ],
+  "legate": [
+    "evaluare-bunuri-mobile",
+    "consultanta-fiscala"
+  ]
+}

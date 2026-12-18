@@ -1,0 +1,60 @@
+{
+  "ordine": 4,
+  "slug": "expertize-tehnice",
+  "nume": "Expertize tehnice",
+  "scurt": "Constatări de specialitate, pentru instanță sau pentru părți.",
+  "pentru": "Procese, defecte, pagube, lucrări neconforme",
+  "cuvinte": "expertiza expertize tehnica tehnice judiciara extrajudiciara instanta proces dosar defect defecte paguba pagube dauna daune constructie constructor lucrare lucrari bun constatare specialist",
+  "titlu": "Expertize tehnice judiciare și extrajudiciare, Constanța | Aris Expert",
+  "descriere": "Când un proces sau o neînțelegere depinde de starea unui bun sau a unei lucrări. Ce pregătiți, cine plătește și ce primiți.",
+  "h1": "Expertize tehnice",
+  "intro": "O expertiză tehnică răspunde la întrebări pe care le poate lămuri doar un specialist: în ce stare este un bun sau o lucrare, ce a cauzat o pagubă, cât costă remedierea. O poate dispune instanța sau o puteți cere dumneavoastră, înainte de proces.",
+  "de_completat": "Specializările expertului tehnic: de completat de birou",
+  "sectiuni": [
+    {
+      "titlu": "Când aveți nevoie",
+      "tip": "lista",
+      "randuri": [
+        "Aveți un proces în care contează starea unui bun sau a unei lucrări.",
+        "Vreți să știți, înainte de proces, dacă aveți argumente.",
+        "O lucrare nu corespunde contractului.",
+        "S-a produs o pagubă și trebuie stabilită cauza."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    },
+    {
+      "titlu": "Judiciară sau extrajudiciară",
+      "tip": "paragrafe",
+      "randuri": [
+        "Pe cea judiciară o încuviințează instanța, care stabilește și întrebările, numite obiective. Pe cea extrajudiciară o cereți dumneavoastră, prin contract, ca să știți cum stați înainte de a merge mai departe.",
+        "Într-un proces puteți avea și un expert propriu, consilier al părții, dacă instanța îl încuviințează."
+      ],
+      "evidentiat": false,
+      "ancora": ""
+    }
+  ],
+  "documente": [
+    "încheierea instanței cu obiectivele, dacă există",
+    "contractul și anexele tehnice",
+    "fotografii, procese-verbale, corespondența",
+    "documentația tehnică a bunului sau a lucrării"
+  ],
+  "primiti": "Un raport de expertiză tehnică, cu răspuns la fiecare întrebare.",
+  "onorariu": "La expertiza judiciară, onorariul îl stabilește instanța. La cea extrajudiciară depinde de volumul lucrării și îl primiți în scris înainte de a începe.",
+  "onorariu_de_completat": "Preț orientativ pentru lucrările extrajudiciare: de completat de birou",
+  "intrebari": [
+    {
+      "intrebare": "Expertul poate spune cine are dreptate?",
+      "raspuns": "Nu. El lămurește faptele tehnice. Dreptatea o stabilește judecătorul."
+    },
+    {
+      "intrebare": "Nu sunt de acord cu raportul. Ce pot face?",
+      "raspuns": "Discutați cu avocatul despre obiecțiuni. Arătați exact ce constatare credeți că e greșită și de ce."
+    }
+  ],
+  "legate": [
+    "expertize-contabile",
+    "evaluare-bunuri-mobile"
+  ]
+}
