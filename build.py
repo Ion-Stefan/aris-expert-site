@@ -527,7 +527,7 @@ def page_article(b, g, services, by_slug):
     if faq:
         faq_html = '<h2>Întrebări frecvente</h2><div class="faq">' + ''.join(
             f'<details><summary>{esc(q["intrebare"])}</summary><p>{inline(q.get("raspuns"), up)}</p></details>' for q in faq) + '</div>'
-    author = esc(g['autor']) if g.get('autor') else todo('Autorul și autorizația: de completat', 'span')
+    author = esc(g['autor']) if g.get('autor') else todo('Autorul: de completat', 'span')
     surse = f'<p class="src">{inline(g["surse"], up)}</p>' if g.get('surse') else ''
     draft = '<p class="draft">Ciornă: apare numai în previzualizare, nu pe site-ul public.</p>' if g.get('stare') != 'publicat' else ''
     cta_svc = f'<p><a href="../../{svc["slug"]}/">{esc(svc["nume"])}: ce cuprinde și ce acte pregătiți</a></p>' if svc else ''
@@ -602,11 +602,10 @@ def page_legal(b):
     org = (f'<p>{inline(b["organizatii"], up)}</p>' if b.get('organizatii') else
            todo('De completat: pentru fiecare profesie, titlul profesional, statul în care a fost acordat (România), organismul '
                 'profesional (de exemplu CECCAR, ANEVAR, ASPAAS, CCF, UNPIR) și unde se găsesc regulile profesiei '
-                '(Legea nr. 365/2002, art. 5 lit. f și g).'))
+                '(Legea nr. 365/2002, art. 5 lit. f și g). Fără numerele legitimațiilor.'))
     auth = [x for x in b.get('autorizatii') or [] if str(x).strip()]
-    auth_html = ('<ul class="ticks">' + ''.join(f'<li>{inline(x, up)}</li>' for x in auth) + '</ul>') if auth else todo(
-        'De completat: seria, numărul și emitentul fiecărei autorizații a firmei (Ordinul ANPC nr. 225/2023). '
-        'Vedeți explicația din ghidul lansării.')
+    # Optional: the office chose not to show credentials (see the launch guide, chapter 12).
+    auth_html = ('<h2>Autorizații</h2><ul class="ticks">' + ''.join(f'<li>{inline(x, up)}</li>' for x in auth) + '</ul>') if auth else ''
     asig = f'<p>{inline(b["asigurare"], up)}</p>' if b.get('asigurare') else todo(
         'De completat: asigurătorul de răspundere profesională și acoperirea teritorială (OUG nr. 49/2009, art. 26).')
     tva = f' {esc(b["tva"])}.' if b.get('tva') else ''
@@ -616,7 +615,7 @@ def page_legal(b):
 <div class="ab">
 <h2>Datele firmei</h2><div class="tbl"><table class="kv"><tbody>{ident}</tbody></table></div>
 <h2>Profesii și organisme profesionale</h2>{org}
-<h2>Autorizații</h2>{auth_html}
+{auth_html}
 <h2>Asigurarea de răspundere profesională</h2>{asig}
 <h2>Tarife</h2><p>Onorariile se stabilesc printr-o ofertă scrisă, înainte de începerea lucrării, în funcție de tipul lucrării, de volumul documentelor și de termen.{tva} La lucrările dispuse de instanță, onorariul îl stabilește instanța.</p>
 <h2>Reclamații</h2><p>Dacă nu sunteți mulțumit de o lucrare, scrieți-ne întâi la <a href="mailto:{esc(b["email"])}">{esc(b["email"])}</a>. Consumatorii pot apela și la soluționarea alternativă a litigiilor (SAL) a Autorității Naționale pentru Protecția Consumatorilor:</p>

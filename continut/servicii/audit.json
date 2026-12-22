@@ -9,7 +9,7 @@
   "descriere": "Când este auditul obligatoriu, când este util și ce pregătiți înainte de prima discuție.",
   "h1": "Audit",
   "intro": "Auditul financiar este verificarea independentă a situațiilor financiare ale firmei. Unele firme sunt obligate să îl facă, altele îl cer pentru bancă, pentru asociați sau înaintea unei vânzări.",
-  "de_completat": "De confirmat de birou: auditul financiar statutar îl fac numai auditorii și firmele de audit din Registrul public ASPAAS (Legea 162/2017). Scrieți aici auditorul sau firma de audit și numărul din registru.",
+  "de_completat": "De confirmat de birou: auditul financiar statutar îl fac numai auditorii și firmele de audit din Registrul public ASPAAS (Legea 162/2017). Confirmați că biroul face audit statutar; dacă nu, păstrăm doar celelalte lucrări de audit.",
   "sectiuni": [
     {
       "titlu": "Sunteți obligat?",
