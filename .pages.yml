@@ -236,7 +236,7 @@ content:
         required: true
         pattern:
           regex: '^40[0-9]{9}$'
-          message: Scrieți numărul cu 40 în față, fără spații. De exemplu 40721766892
+          message: Scrieți numărul cu 40 în față, fără spații. De exemplu 40725944545
       - { name: email, label: E-mail principal, type: string, required: true, description: Aici ajung mesajele din formular. }
       - { name: email_2, label: Al doilea e-mail, type: string }
       - name: program_zile

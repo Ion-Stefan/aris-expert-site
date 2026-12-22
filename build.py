@@ -253,7 +253,7 @@ def footer(b, up):
 '''
     return f'''<footer class="site"><div class="w rv">
 <div><p><strong>{esc(b["firma"])}</strong></p><p>CUI {esc(b["cui"])} · {reg}</p><p>{cap}</p><p>Sediu social: {esc(b["sediu_social"])}</p><p>Biroul: {esc(b["adresa"])}, {esc(b["oras"])}</p></div>
-<div><p><a href="{up}informatii-legale/">Informații legale, autorizații și tarife</a></p><p><a href="{up}politica-de-confidentialitate/">Politica de confidențialitate</a></p>{cookie}<p>{esc(b["credite_foto"])}</p><p>{esc(b["nume"])} este un birou privat, fără legătură cu instituțiile vecine.</p>
+<div><p><a href="{up}informatii-legale/">Informații legale, autorizații și tarife</a></p><p><a href="{up}politica-de-confidentialitate/">Politica de confidențialitate</a></p>{cookie}<p>{esc(b["nume"])} este un birou privat, fără legătură cu instituțiile vecine.</p>
 <p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="{up}static/anpc-sal.png" width="201" height="50" alt="ANPC: soluționarea alternativă a litigiilor" loading="lazy"></a></p></div>
 <div><p><a href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a></p><p><a href="mailto:{esc(b["email"])}">{esc(b["email"])}</a></p><p>{esc(CFG["program"])}</p></div>
 </div></footer>
