@@ -1,0 +1,73 @@
+{
+  "slug": "cat-costa-expertiza-contabila",
+  "stare": "ciorna",
+  "h1": "Cât costă o expertiză contabilă și cine o plătește",
+  "intro": "Nu există un tarif oficial. Într-un proces, instanța stabilește onorariul. În afara procesului, îl stabiliți prin contract cu expertul.",
+  "de_completat": "De confirmat: prețul propriu pentru lucrările extrajudiciare.",
+  "autor": "",
+  "verificat": "2026-12-16",
+  "sectiuni": [
+    {
+      "titlu": "Expertiza judiciară",
+      "tip": "paragrafe",
+      "randuri": [
+        "Instanța fixează întâi un **onorariu provizoriu**. Dovada plății se depune în 5 zile de la numirea expertului. Banii se plătesc în contul biroului local de expertize, nu direct expertului.",
+        "După depunerea raportului, onorariul poate fi mărit, la cererea motivată a expertului. Un [caz relatat de presă](https://dnews24.ro/iccj-transeaza-controversa-privind-onorariile-expertilor-judiciari-acestia-pot-ataca-hotararile-prin-care-instantele-le-solutioneaza-cererile-de-majorare/) arată cât de mult: la o expertiză în construcții, onorariul a pornit de la 1.500 de lei și a ajuns, după apel, la 4.500 de lei. Regula este aceeași și la expertiza contabilă. Păstrați o rezervă.",
+        "Un expert numit de instanță nu are voie să vă ceară bani peste suma stabilită de aceasta."
+      ]
+    },
+    {
+      "titlu": "Expertiza extrajudiciară",
+      "tip": "paragrafe",
+      "randuri": [
+        "Prețul depinde de:"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "lista",
+      "randuri": [
+        "câți ani și câte documente se verifică",
+        "dacă actele sunt ordonate și complete",
+        "câte întrebări trebuie lămurite",
+        "cât de repede aveți nevoie de raport"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "**La noi:** [DE CONFIRMAT: de la … lei. Primiți prețul în scris înainte de a începe.]"
+      ]
+    },
+    {
+      "titlu": "Cine plătește la final",
+      "tip": "paragrafe",
+      "randuri": [
+        "Partea care cere expertiza plătește, de obicei, în avans. Instanța poate împărți plata. La final, cel care pierde procesul poate fi obligat să suporte cheltuielile, dacă ele sunt cerute și dovedite. Păstrați chitanțele."
+      ]
+    },
+    {
+      "titlu": "Cum plătiți mai puțin",
+      "tip": "pasi",
+      "randuri": [
+        "Puneți documentele în ordine cronologică.",
+        "Cereți puține obiective, clare.",
+        "Limitați perioada la cea care contează.",
+        "Trimiteți totul de la început, nu pe bucăți."
+      ]
+    },
+    {
+      "titlu": "Și expertul consilier",
+      "tip": "paragrafe",
+      "randuri": [
+        "Este plătit de partea care îl propune, separat de expertul numit. Vedeți [când merită](/expertize-contabile/)."
+      ]
+    }
+  ],
+  "intrebari": [],
+  "surse": "Surse: Codul de procedură civilă, art. 331 și 339; OG 2/2000, art. 23.",
+  "serviciu": "expertize-contabile",
+  "titlu": "Cât costă o expertiză contabilă și cine o plătește",
+  "descriere": "Onorariul provizoriu, cine îl stabilește, cine plătește la final și cum reduceți costul unei expertize contabile."
+}

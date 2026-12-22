@@ -1,0 +1,111 @@
+# Serverul web pentru site-ul Aris Expert (Caddy 2), pe VPS, în spatele Cloudflare.
+#
+# Cum funcționează:
+#   vizitator → Cloudflare (HTTPS, certificat public) → acest server (HTTPS, certificat Cloudflare Origin CA)
+#   În Cloudflare: SSL/TLS = Full (strict). Certificatul de origine stă în /etc/caddy/certs/.
+#
+# pregateste-serverul.sh copiază acest fișier în /etc/caddy/Caddyfile și pune domeniul real
+# în locul numelui de exemplu din blocurile de mai jos. După o modificare: sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+{
+	# Adresele reale ale vizitatorilor vin de la Cloudflare în antetul CF-Connecting-IP.
+	# Lista de IP-uri Cloudflare e scrisă de pregateste-serverul.sh (sursa: https://www.cloudflare.com/ips/).
+	servers {
+		import /etc/caddy/cloudflare-ips.caddy
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+(antete) {
+	header {
+		# Browserul folosește numai HTTPS pentru acest domeniu, 180 de zile.
+		Strict-Transport-Security "max-age=15552000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		# Ce poate încărca pagina. Singurul script din pagină are hash-ul de mai jos
+		# (python3 build.py --csp îl afișează). Google Analytics e permis, dar pornește numai după „Accept”.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0=' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		-Server
+	}
+}
+
+(certificat) {
+	tls /etc/caddy/certs/origin.pem /etc/caddy/certs/origin.key
+}
+
+DOMENIU.ro {
+	import certificat
+	import antete
+
+	root * /var/www/aris-expert
+	encode zstd gzip
+
+	# Jurnalul de acces: securitate și erori. Se șterge după 14 zile (vezi /etc/logrotate.d/aris-expert).
+	log acces {
+		output file /var/log/caddy/acces.log {
+			roll_disabled
+		}
+	}
+	# Jurnalul consimțământului pentru cookie-uri, fără IP și fără antete. Se păstrează 3 ani.
+	log consimtamant {
+		output file /var/log/caddy/consimtamant.log {
+			roll_disabled
+		}
+		format filter {
+			request>remote_ip delete
+			request>remote_port delete
+			request>client_ip delete
+			request>headers delete
+			request>tls delete
+			resp_headers delete
+		}
+	}
+
+	# Dovada consimțământului pentru cookie-uri (numai dacă site-ul folosește Google Analytics).
+	# Scriptul trimite: id aleatoriu, alegerea, versiunea bannerului. Se notează fără IP și fără antete.
+	# Fiecare cerere merge în jurnalul de acces, în afară de alegerile despre cookie-uri.
+	log_name acces
+
+	@consimtamant {
+		path /consimtamant
+		method POST
+	}
+	handle @consimtamant {
+		log_name consimtamant
+		respond 204
+	}
+
+	# Fișierele cu ?v=… în adresă se schimbă de nume la fiecare modificare: pot sta în cache un an.
+	@versionat {
+		path /static/site.css /static/site.js /static/fonts/*
+	}
+	header @versionat Cache-Control "public, max-age=31536000, immutable"
+	@imagini {
+		path /static/foto/* /static/*.png /static/*.jpg /favicon.ico
+	}
+	header @imagini Cache-Control "public, max-age=2592000"
+	@pagini {
+		path / *.html */ *.xml *.txt
+	}
+	header @pagini Cache-Control "public, max-age=0, must-revalidate"
+
+	file_server {
+		hide .*
+	}
+
+	handle_errors {
+		@lipsa expression {err.status_code} == 404
+		handle @lipsa {
+			rewrite * /404.html
+			file_server
+		}
+		respond "{err.status_code} {err.status_text}"
+	}
+}
+
+www.DOMENIU.ro {
+	import certificat
+	import antete
+	redir https://DOMENIU.ro{uri} permanent
+}

@@ -22,6 +22,31 @@
   }
   root.classList.add('ok');
 
+  /* ---------- opening: show the papers to bring for the situation under the pointer ---------- */
+  var side = document.querySelector('.hs');
+  if (side) {
+    var prep = side.querySelector('.prep ul');
+    var sit = document.querySelector('.sit');
+    var shown = null;
+    function show(a) {
+      var list = (a.getAttribute('data-acte') || '').split('|').filter(Boolean);
+      if (!list.length) { hide(); return; }
+      if (shown !== a) {
+        prep.innerHTML = '';
+        list.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; prep.appendChild(li); });
+        shown = a;
+      }
+      side.classList.add('on');
+    }
+    function hide() { side.classList.remove('on'); }
+    sit.querySelectorAll('a[data-acte]').forEach(function (a) {
+      a.addEventListener('mouseenter', function () { show(a); });
+      a.addEventListener('focus', function () { show(a); });
+      a.addEventListener('blur', hide);
+    });
+    sit.addEventListener('mouseleave', hide);
+  }
+
   /* ---------- service finder ---------- */
   var input = document.getElementById('q');
   if (input) {
@@ -83,6 +108,7 @@
         '<a href="https://wa.me/' + f.getAttribute('data-wa') + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Pe WhatsApp</a>' +
         '<a href="mailto:' + f.getAttribute('data-mail') + '?subject=' + encodeURIComponent('Solicitare de pe site') + '&body=' + encodeURIComponent(text) + '">Pe e-mail</a></p>';
       out.setAttribute('tabindex', '-1'); out.focus();
+      if (typeof track === 'function') track('generate_lead');
     });
   });
 
@@ -101,6 +127,71 @@
     fit();
     if (mq.addEventListener) mq.addEventListener('change', fit);
   }
+
+  /* ---------- statistics: Google Analytics runs only after "Accept" ----------
+     Only when <html data-ga="G-..."> is set (the "ga4_id" field in Datele biroului). The choice is kept in
+     localStorage, and a one-line proof (random id, date, banner version, choice) is sent to /consimtamant,
+     which the server writes to its consent log (deploy/Caddyfile). Legea 506/2004 as amended by Legea 219/2026. */
+  var GA = root.getAttribute('data-ga');
+  var KEY = 'aris-consimtamant', BANNER = '1';
+  var ck = document.querySelector('.ck');
+  function choice() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function remember(v) {
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now();
+    var c = { alegere: v, id: id, data: new Date().toISOString(), v: BANNER };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* private mode: ask again next time */ }
+    try {
+      fetch('/consimtamant?id=' + encodeURIComponent(id) + '&alegere=' + v + '&v=' + BANNER,
+        { method: 'POST', keepalive: true, credentials: 'omit', cache: 'no-store' }).catch(function () {});
+    } catch (e) { /* old browser: the choice still works */ }
+  }
+  function startGA() {
+    if (window.gtag) { window.gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    window.gtag('js', new Date());
+    window.gtag('config', GA);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA);
+    document.head.appendChild(s);
+  }
+  function stopGA() {
+    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_ga/.test(name)) return;
+      var parts = location.hostname.split('.');
+      for (var i = 0; i < parts.length - 1; i++) document.cookie = name + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
+      document.cookie = name + '=; Max-Age=0; path=/';
+    });
+  }
+  function track(name) { if (GA && window.gtag && (choice() || {}).alegere === 'da') window.gtag('event', name); }
+  if (GA && ck) {
+    var c0 = choice();
+    if (!c0) ck.hidden = false; else if (c0.alegere === 'da') startGA();
+    ck.querySelectorAll('[data-ck]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-ck');
+        remember(v);
+        ck.hidden = true;
+        if (v === 'da') startGA(); else stopGA();
+      });
+    });
+    document.querySelectorAll('[data-ck-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () { ck.hidden = false; ck.querySelector('[data-ck]').focus(); });
+    });
+  }
+  // what counts as a contact: calls, WhatsApp, e-mail, and a message prepared in the form
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (/^tel:/.test(h)) track('click_telefon');
+    else if (/wa\.me\//.test(h)) track('click_whatsapp');
+    else if (/^mailto:/.test(h)) track('click_email');
+  });
 
   /* ---------- about page: mark the current section in the contents ---------- */
   var toc = [].slice.call(document.querySelectorAll('.toc ol a'));

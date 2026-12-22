@@ -1,0 +1,70 @@
+{
+  "slug": "cat-costa-raport-evaluare",
+  "stare": "ciorna",
+  "h1": "Cât costă un raport de evaluare",
+  "intro": "Pentru un apartament obișnuit, prețurile publicate online în 2026 sunt, de multe ori, între 300 și 1.000 de lei. Casele, terenurile și spațiile comerciale costă mai mult sau se stabilesc la cerere. Nu există un tarif oficial.",
+  "de_completat": "De confirmat: prețurile proprii. Intervalele din piață sunt din pagini publice consultate în decembrie 2026.",
+  "autor": "",
+  "verificat": "2026-12-16",
+  "sectiuni": [
+    {
+      "titlu": "Prețurile noastre",
+      "tip": "tabel",
+      "randuri": [
+        "Imobil | De la",
+        "Apartament | [DE CONFIRMAT]",
+        "Casă | [DE CONFIRMAT]",
+        "Teren | [DE CONFIRMAT]",
+        "Spațiu comercial sau hală | [DE CONFIRMAT]",
+        "Clădire pentru impozitare | [DE CONFIRMAT]"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Primiți prețul final în scris, înainte de a începe."
+      ]
+    },
+    {
+      "titlu": "De ce diferă prețurile",
+      "tip": "lista",
+      "randuri": [
+        "**Scopul.** Un raport pentru proces cere, de obicei, mai multe explicații decât unul pentru o vânzare.",
+        "**Suprafața și tipul.** O hală sau un hotel cere mai mult timp decât un apartament.",
+        "**Actele.** Dacă lipsesc planuri sau suprafețele nu se potrivesc, durează mai mult.",
+        "**Distanța și termenul.**"
+      ]
+    },
+    {
+      "titlu": "De ce prețul nu este un procent din valoare",
+      "tip": "paragrafe",
+      "randuri": [
+        "Codul de etică al evaluatorilor interzice onorariul exprimat ca procent din valoarea estimată. Dacă cineva vă propune așa ceva, întrebați de ce."
+      ]
+    },
+    {
+      "titlu": "Ce întrebați înainte de a alege",
+      "tip": "pasi",
+      "randuri": [
+        "Sunteți autorizat pentru acest tip de evaluare?",
+        "Raportul va fi acceptat pentru scopul meu? Întrebați și banca sau instituția.",
+        "Prețul include vizita și TVA?",
+        "Când primesc raportul?",
+        "Cât costă o modificare dacă apare un act nou?"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Vedeți și [ce acte pregătiți pentru o evaluare imobiliară](/evaluare-imobiliara/)."
+      ]
+    }
+  ],
+  "intrebari": [],
+  "surse": "",
+  "serviciu": "evaluare-imobiliara",
+  "titlu": "Cât costă un raport de evaluare",
+  "descriere": "De ce diferă prețurile rapoartelor de evaluare și de ce prețul nu este un procent din valoare."
+}

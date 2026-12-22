@@ -1,0 +1,101 @@
+{
+  "h1": "Politica de confidențialitate",
+  "descriere": "Ce date personale prelucrează Aris Expert, de ce, cât timp le păstrează și ce drepturi aveți.",
+  "actualizat": "2026-12-22",
+  "de_completat": "De verificat de birou (ideal și de un jurist) înainte de lansare: furnizorul VPS, termenele de păstrare și adresa de e-mail pentru cereri.",
+  "sectiuni": [
+    {
+      "titlu": "Cine suntem",
+      "tip": "paragrafe",
+      "randuri": [
+        "Operatorul datelor este {firma}, CUI {cui}, cu sediul social în {sediu_social}. Biroul nostru este în {adresa}.",
+        "Pentru orice întrebare despre datele dumneavoastră ne scrieți la {email} sau ne sunați la {telefon}. Nu avem un responsabil cu protecția datelor (DPO), pentru că legea nu ne obligă."
+      ]
+    },
+    {
+      "titlu": "Când ne scrieți sau ne sunați",
+      "tip": "paragrafe",
+      "randuri": [
+        "Formularul de pe site **nu trimite nimic și nu păstrează nimic**. El doar pregătește textul unui mesaj, pe care îl trimiteți dumneavoastră, din contul propriu de WhatsApp sau de e-mail. Site-ul nu primește datele scrise în formular.",
+        "Din momentul în care primim mesajul sau apelul, folosim numele, telefonul, adresa de e-mail și ce ne-ați scris ca să vă răspundem și, dacă doriți, să vă facem o ofertă. Temeiul este art. 6 alin. (1) lit. b) din Regulamentul (UE) 2016/679 (GDPR): demersuri făcute la cererea dumneavoastră înainte de un contract, și lit. f): interesul nostru legitim de a răspunde la mesaje.",
+        "Vă rugăm să nu ne trimiteți prin mesaj CNP-ul, copii după acte de identitate sau documente financiare până nu stabilim împreună cum le transmiteți."
+      ]
+    },
+    {
+      "titlu": "Când lucrăm pentru dumneavoastră",
+      "tip": "paragrafe",
+      "randuri": [
+        "Pentru o lucrare folosim datele din contract și din documentele pe care ni le dați, numai pentru acea lucrare. Temeiul este contractul (art. 6 alin. (1) lit. b) GDPR) și obligațiile legale pe care le avem, de exemplu cele contabile și de arhivare (lit. c). Experții contabili, evaluatorii și auditorii sunt obligați să păstreze secretul profesional."
+      ]
+    },
+    {
+      "titlu": "Când vizitați site-ul",
+      "tip": "paragrafe",
+      "randuri": [
+        "Serverul care găzduiește site-ul notează, pentru fiecare cerere, adresa IP, data și ora, pagina cerută și tipul de browser. Folosim aceste jurnale numai ca să apărăm site-ul de atacuri și să reparăm erori. Temeiul este interesul nostru legitim de a ține site-ul în siguranță (art. 6 alin. (1) lit. f) GDPR). Jurnalele se șterg automat după 14 zile.",
+        "Fonturile, fotografiile și harta sunt găzduite pe serverul nostru, așa că deschiderea paginii nu trimite date către Google Fonts sau alte servicii."
+      ]
+    },
+    {
+      "titlu": "Statistici de vizitare",
+      "tip": "paragrafe",
+      "doar_cu_ga": true,
+      "randuri": [
+        "Dacă acceptați, folosim Google Analytics 4 ca să vedem ce pagini sunt citite și cum ajung oamenii pe site. Google Analytics pornește numai după ce apăsați „Accept”. Temeiul este consimțământul dumneavoastră (art. 6 alin. (1) lit. a) GDPR și art. 4 alin. (5) din Legea nr. 506/2004).",
+        "Google Analytics 4 nu înregistrează și nu păstrează adresa IP. Datele sunt prelucrate de Google Ireland Limited și pot ajunge la Google LLC în SUA, care participă la Cadrul UE–SUA privind protecția datelor (Data Privacy Framework). Păstrăm datele statistice 14 luni. Nu folosim Google Analytics pentru reclame.",
+        "Ca să putem dovedi alegerea făcută, serverul notează un cod aleatoriu, data, versiunea bannerului și alegerea („accept” sau „refuz”), fără alte date despre dumneavoastră. Păstrăm această evidență cel mult 3 ani."
+      ]
+    },
+    {
+      "titlu": "Cookie-uri și stocare în browser",
+      "ancora": "cookie",
+      "tip": "paragrafe",
+      "doar_fara_ga": true,
+      "randuri": [
+        "Site-ul nu folosește cookie-uri de statistică sau de reclamă și nu păstrează nimic în browserul dumneavoastră. De aceea nu vă cerem acordul printr-un banner.",
+        "Cloudflare, care livrează și protejează site-ul, poate seta în anumite situații cookie-uri strict necesare pentru securitate (de exemplu „__cf_bm”, pentru a deosebi oamenii de roboți). Acestea nu sunt folosite pentru reclame și nu au nevoie de acord."
+      ]
+    },
+    {
+      "titlu": "Cookie-uri și stocare în browser",
+      "ancora": "cookie",
+      "tip": "lista",
+      "doar_cu_ga": true,
+      "randuri": [
+        "**aris-consimtamant** (stocare locală în browser): ține minte dacă ați acceptat sau refuzat statisticile și codul aleatoriu al alegerii. Este strict necesar și rămâne până îl ștergeți din browser.",
+        "**_ga** și **_ga_…** (cookie-uri Google Analytics): se pun numai după ce acceptați; deosebesc vizitele. Durata implicită este de 2 ani.",
+        "**__cf_bm** (Cloudflare, numai în anumite situații): strict necesar pentru securitate.",
+        "Vă puteți schimba oricând alegerea din linkul „Setări cookie” din subsolul fiecărei pagini. Dacă refuzați după ce ați acceptat, oprim statisticile și ștergem cookie-urile Google Analytics de pe site."
+      ]
+    },
+    {
+      "titlu": "Cui transmitem datele",
+      "tip": "lista",
+      "randuri": [
+        "Furnizorul serverului pe care stă site-ul, ca persoană împuternicită: [DE COMPLETAT: numele furnizorului VPS și țara centrului de date].",
+        "Cloudflare, Inc., care livrează site-ul și îl protejează de atacuri, ca persoană împuternicită. Cloudflare participă la Cadrul UE–SUA privind protecția datelor.",
+        "Furnizorul nostru de e-mail și WhatsApp (Meta), când ne scrieți pe aceste căi. Aceștia prelucrează mesajele și după propriile reguli.",
+        "Autoritățile publice și instanțele, numai când legea ne obligă."
+      ]
+    },
+    {
+      "titlu": "Cât timp păstrăm datele",
+      "tip": "lista",
+      "randuri": [
+        "Mesajele care nu devin o lucrare: cel mult [DE CONFIRMAT: 12 luni] de la ultimul mesaj.",
+        "Dosarele lucrărilor și documentele contabile: cât cer legile contabile, fiscale și regulile profesiei.",
+        "Jurnalele serverului: 14 zile."
+      ]
+    },
+    {
+      "titlu": "Drepturile dumneavoastră",
+      "tip": "paragrafe",
+      "randuri": [
+        "Aveți dreptul să aflați ce date avem despre dumneavoastră, să le corectați, să cereți ștergerea sau restricționarea lor, să vă opuneți prelucrării bazate pe interes legitim, să cereți datele într-un format ușor de transferat și să vă retrageți consimțământul în orice moment, fără să afecteze ce s-a făcut înainte.",
+        "Ne scrieți la {email}. Vă răspundem în cel mult o lună.",
+        "Dacă nu sunteți mulțumit de răspuns, puteți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP): [www.dataprotection.ro](https://www.dataprotection.ro).",
+        "Nu luăm decizii bazate exclusiv pe prelucrare automată și nu facem profiluri."
+      ]
+    }
+  ]
+}

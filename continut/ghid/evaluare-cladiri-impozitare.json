@@ -1,0 +1,101 @@
+{
+  "slug": "evaluare-cladiri-impozitare",
+  "stare": "publicat",
+  "h1": "Evaluare de clădiri pentru impozitare în Constanța",
+  "intro": "Dacă ați primit o notificare de la SPIT Constanța, aveți nevoie de un raport de evaluare a clădirii. Raportul se depune, împreună cu declarația de impunere, **până la 31 martie 2027**.",
+  "de_completat": "De confirmat: autorizarea ANEVAR, prețul, durata. Cotele și termenul sunt verificate pe pagina SPIT și în comunicatul din 23 octombrie 2026.",
+  "autor": "",
+  "verificat": "2026-12-16",
+  "sectiuni": [
+    {
+      "titlu": "Cine trebuie să depună raportul",
+      "tip": "paragrafe",
+      "randuri": [
+        "Proprietarii de clădiri nerezidențiale sau mixte, firme și persoane fizice, pentru care trec cinci ani de la ultima actualizare a valorii impozabile. Pentru multe clădiri din Constanța, termenul de cinci ani expiră la 31 decembrie 2026.",
+        "Nerezidențială înseamnă, de regulă, un spațiu folosit pentru activitate economică: magazin, birou, hală, depozit, hotel, restaurant. O clădire mixtă are și locuință, și spațiu de activitate.",
+        "Nu ați primit notificare, dar aveți o astfel de clădire? Verificați data ultimei evaluări. Notificarea se poate pierde, iar termenul rămâne important."
+      ]
+    },
+    {
+      "titlu": "Ce plătiți fără raport",
+      "tip": "lista",
+      "randuri": [
+        "**Firmele:** 5% din ultima valoare impozabilă înregistrată la organul fiscal.",
+        "**Persoanele fizice:** 2% din valoarea impozabilă."
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Cu raport, cota pentru clădirile nerezidențiale este stabilită de Consiliul Local, între 0,2% și 1,3%.",
+        "**Exemplu.** O firmă are o clădire cu valoarea impozabilă de 1.000.000 de lei. La cota maximă de 1,3%, impozitul este de 13.000 de lei pe an. La 5%, este de 50.000 de lei. Valoarea din raportul nou poate fi alta decât cea veche, deci și impozitul se poate schimba."
+      ]
+    },
+    {
+      "titlu": "Când nu merită să vă grăbiți",
+      "tip": "paragrafe",
+      "randuri": [
+        "Raportul poate arăta o valoare mai mare decât cea de acum. Trimiteți-ne ultima decizie de impunere și vă spunem ce e de comparat înainte de a comanda lucrarea."
+      ]
+    },
+    {
+      "titlu": "Ce acte pregătiți",
+      "tip": "lista",
+      "randuri": [
+        "notificarea de la SPIT, dacă ați primit-o",
+        "actul de proprietate",
+        "extrasul de carte funciară",
+        "planurile clădirii sau releveul",
+        "ultimul raport de evaluare și ultima decizie de impunere",
+        "autorizațiile de construire, dacă s-au făcut lucrări"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Vă lipsește ceva? Sunați oricum. Multe acte se pot obține."
+      ]
+    },
+    {
+      "titlu": "Cum lucrăm",
+      "tip": "pasi",
+      "randuri": [
+        "Ne trimiteți notificarea și actele pe care le aveți.",
+        "Vă spunem prețul și data la care primiți raportul, în scris.",
+        "Vizităm clădirea.",
+        "Primiți raportul și depuneți declarația la SPIT, la ghișeu sau prin platforma e-Tax."
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "**Preț:** [DE CONFIRMAT: de la … lei, în funcție de suprafață și tipul clădirii] **Durată:** [DE CONFIRMAT: … zile lucrătoare de la vizită]"
+      ]
+    }
+  ],
+  "intrebari": [
+    {
+      "intrebare": "Ce se întâmplă dacă depun raportul după 31 martie?",
+      "raspuns": "Codul fiscal prevede că un raport depus după primul termen de plată produce efecte de la 1 ianuarie al anului următor."
+    },
+    {
+      "intrebare": "Apartamentul meu de locuit trebuie evaluat?",
+      "raspuns": "De regulă, nu, dacă îl dețineți ca persoană fizică și îl folosiți numai ca locuință."
+    },
+    {
+      "intrebare": "Firma mea are un apartament. Ce fac?",
+      "raspuns": "Regulile pentru locuințele deținute de firme se pot schimba de la 1 ianuarie 2027. Sunați-ne pentru situația la zi. [DE ACTUALIZAT după votul din Parlament]"
+    },
+    {
+      "intrebare": "Pot folosi raportul făcut pentru bancă?",
+      "raspuns": "Nu vă bazați pe asta. Evaluarea pentru impozitare se face după un ghid propriu, iar scopul raportului contează."
+    }
+  ],
+  "surse": "Surse: SPIT Constanța; Codul fiscal, art. 458 și 460.",
+  "serviciu": "evaluare-imobiliara",
+  "titlu": "Evaluare clădiri pentru impozitare 2027, Constanța",
+  "descriere": "Ați primit notificare de la SPIT? Raportul de evaluare se depune până la 31 martie 2027. Vedeți ce acte trebuie și ce plătiți fără el."
+}

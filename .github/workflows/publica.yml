@@ -1,6 +1,12 @@
 # Rebuilds and publishes the site after every save in Pages CMS (each save is a push to main).
-# If an edit breaks the build, the run fails, the live site stays as it was,
-# and the error message (in Romanian) is in the run's log.
+#
+#  previzualizare: always. GitHub Pages, hidden from Google, drafts included.
+#  productie:      only once the VPS exists, i.e. when the repository variable VPS_HOST is set
+#                  (Settings → Secrets and variables → Actions → Variables). Needs the secrets
+#                  VPS_SSH_KEY and VPS_KNOWN_HOSTS. See deploy/README.md.
+#
+# If an edit breaks the build, the run fails, the live sites stay as they were, and the
+# error message (in Romanian) is in the run's log.
 name: Publică site-ul
 
 on:
@@ -14,26 +20,28 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: publica
+  cancel-in-progress: false
 
 jobs:
-  build:
+  previzualizare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sitemap's <lastmod> comes from the commit history
       - id: pages
         uses: actions/configure-pages@v5
-      - name: Generează paginile
-        run: python3 build.py
+      - name: Generează previzualizarea
+        run: python3 build.py --previzualizare --iesire site-previzualizare
         env:
           BAZA_SITE: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site-previzualizare
 
-  deploy:
-    needs: build
+  publica-previzualizarea:
+    needs: previzualizare
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -41,3 +49,36 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  productie:
+    if: vars.VPS_HOST != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: productie
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generează site-ul public
+        run: python3 build.py --productie --iesire site-public
+      - name: Urcă site-ul pe server
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The server only lets this key run rsync inside /var/www/aris-expert (rrsync), so the target is ":".
+          rsync -rlz --checksum --delete --delay-updates --chmod=D755,F644 \
+            -e "ssh -p $VPS_PORT -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            site-public/ "deploy@$VPS_HOST:"
+          rm -f ~/.ssh/deploy
+      - name: Verifică site-ul public
+        run: |
+          DOMENIU=$(python3 -c "import json, re; print(re.sub(r'^https?://|/.*$', '', json.load(open('continut/birou.json'))['domeniu'].strip().lower()))")
+          sleep 5
+          curl -fsS --retry 3 --retry-delay 5 "https://$DOMENIU/" -o /tmp/acasa.html
+          grep -q '<h1>' /tmp/acasa.html && echo "https://$DOMENIU/ răspunde."

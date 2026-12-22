@@ -1,0 +1,78 @@
+{
+  "slug": "expertiza-asociatie-proprietari",
+  "stare": "ciorna",
+  "h1": "Expertiză contabilă la asociația de proprietari",
+  "intro": "Dacă sumele de pe listă nu se potrivesc sau lipsesc bani, o expertiză contabilă poate reface calculele din documente. Înainte de a o plăti, încercați pașii simpli.",
+  "de_completat": "De confirmat: Legea 196/2018, privind cine poate cere verificarea și accesul la documente, și prețul.",
+  "autor": "",
+  "verificat": "2026-12-16",
+  "sectiuni": [
+    {
+      "titlu": "Întâi, trei pași fără cost mare",
+      "tip": "pasi",
+      "randuri": [
+        "Cereți în scris explicații de la administrator și păstrați dovada.",
+        "Cereți să vedeți documentele: facturi, extrase, registrul de casă.",
+        "Vorbiți cu cenzorul asociației și cereți punctul lui de vedere."
+      ]
+    },
+    {
+      "titlu": "Când merită o expertiză",
+      "tip": "lista",
+      "randuri": [
+        "soldurile din acte nu se potrivesc cu banii din cont și din casă",
+        "administratorul s-a schimbat și nu a predat toate documentele",
+        "fondul de reparații nu se mai regăsește",
+        "există deja un proces pentru restanțe"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Pentru o singură eroare pe o listă de plată, costul expertizei poate fi mai mare decât suma. Vă spunem asta de la început."
+      ]
+    },
+    {
+      "titlu": "Ce verifică expertul",
+      "tip": "lista",
+      "randuri": [
+        "încasările și plățile, față de extrase și chitanțe",
+        "fondurile asociației și modul în care au fost folosite",
+        "repartizarea cheltuielilor pe apartamente",
+        "penalitățile"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Raportul arată diferențele și documentele lipsă. Nu stabilește dacă cineva este vinovat."
+      ]
+    },
+    {
+      "titlu": "Ce acte sunt necesare",
+      "tip": "lista",
+      "randuri": [
+        "listele de plată pentru perioada verificată",
+        "extrasele de cont și registrul de casă",
+        "facturile de utilități și contractele",
+        "situația fondurilor și a restanțelor",
+        "hotărârile adunării generale"
+      ]
+    },
+    {
+      "titlu": "Cum limitați costul",
+      "tip": "paragrafe",
+      "randuri": [
+        "Alegeți o perioadă scurtă, de exemplu ultimele 12 luni, și întrebări precise. Dacă apar nereguli, puteți extinde verificarea.",
+        "**Preț:** [DE CONFIRMAT: de la … lei, în funcție de numărul de apartamente și de luni]"
+      ]
+    }
+  ],
+  "intrebari": [],
+  "surse": "",
+  "serviciu": "expertize-contabile",
+  "titlu": "Expertiză contabilă la asociația de proprietari",
+  "descriere": "Când merită o expertiză la asociația de proprietari, ce verifică expertul și ce pași încercați înainte."
+}

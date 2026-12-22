@@ -1,0 +1,90 @@
+{
+  "slug": "obiective-expertiza-contabila",
+  "stare": "ciorna",
+  "h1": "Obiective pentru expertiza contabilă: cum le formulați",
+  "intro": "Expertul răspunde numai la ce este întrebat. Un obiectiv bun spune **ce se calculează, pentru ce perioadă și din ce documente**. Și lasă judecătorului problemele de drept.",
+  "de_completat": "Pentru avocați. Exemplele sunt ciorne, de corectat de expert.",
+  "autor": "",
+  "verificat": "2026-12-16",
+  "sectiuni": [
+    {
+      "titlu": "Greșit și corect",
+      "tip": "tabel",
+      "randuri": [
+        "Formulare slabă | Formulare mai bună",
+        "Să se stabilească dacă pârâtul datorează banii. | Să se stabilească soldul facturilor emise de reclamantă către pârâtă între 1 ianuarie și 31 decembrie 2025, după plățile din extrasele de cont.",
+        "Să se verifice contabilitatea firmei. | Să se arate dacă plățile către furnizorul X din 2025 au la bază facturi și recepții și să se prezinte într-un tabel cele fără documente.",
+        "Să se calculeze prejudiciul. | Să se calculeze diferența dintre stocul scriptic și cel faptic la data inventarului din 30 iunie 2025, pe fiecare produs."
+      ]
+    },
+    {
+      "titlu": "Exemple pe tip de cauză",
+      "tip": "paragrafe",
+      "randuri": []
+    },
+    {
+      "titlu": "Facturi și penalități",
+      "tip": "lista",
+      "randuri": [
+        "Să se stabilească valoarea facturilor neachitate la data de …, cu fiecare plată scăzută la data ei.",
+        "Să se calculeze penalitățile potrivit art. … din contract, pe fiecare factură."
+      ],
+      "mic": true
+    },
+    {
+      "titlu": "Asociați",
+      "tip": "lista",
+      "randuri": [
+        "Să se stabilească activul net al societății la data de …, pe baza bilanțului și a balanței.",
+        "Să se arate sumele ridicate de fiecare asociat în perioada … și documentele care le justifică."
+      ],
+      "mic": true
+    },
+    {
+      "titlu": "Drepturi salariale",
+      "tip": "lista",
+      "randuri": [
+        "Să se calculeze diferența dintre drepturile prevăzute în contract și cele plătite, lunar, în perioada …."
+      ],
+      "mic": true
+    },
+    {
+      "titlu": "Decizie de impunere",
+      "tip": "lista",
+      "randuri": [
+        "Să se recalculeze TVA aferentă facturilor din anexa … la raportul de inspecție, în ipoteza în care sunt considerate deductibile."
+      ],
+      "mic": true
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Ultimul exemplu folosește o ipoteză. Este util când părțile nu sunt de acord asupra unei probleme de drept: expertul face ambele calcule, iar instanța alege."
+      ]
+    },
+    {
+      "titlu": "Verificare înainte de depunere",
+      "tip": "pasi",
+      "randuri": [
+        "Are fiecare obiectiv o perioadă exactă?",
+        "Știți în ce documente se află răspunsul?",
+        "I se cere expertului să judece? Reformulați.",
+        "Două obiective întreabă același lucru? Păstrați unul.",
+        "Ce faceți dacă răspunsul vă este nefavorabil?"
+      ]
+    },
+    {
+      "titlu": "",
+      "tip": "paragrafe",
+      "randuri": [
+        "Trimiteți-ne acțiunea și întâmpinarea dacă doriți să verificăm obiectivele înainte de termen. Vedeți și [expertul consilier al părții](/expertize-contabile/)."
+      ]
+    }
+  ],
+  "intrebari": [],
+  "surse": "",
+  "serviciu": "expertize-contabile",
+  "titlu": "Obiective pentru expertiza contabilă: cum le formulați",
+  "descriere": "Exemple de obiective formulate greșit și corect, pe tip de cauză, pentru avocați și părți."
+}
