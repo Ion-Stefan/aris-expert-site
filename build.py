@@ -776,7 +776,7 @@ def build(mode='local', out=None, domeniu=None):
             if name == '404.html':
                 continue
             loc = CFG['base'] + name.replace('index.html', '')
-            lastmod = git_date(*sources.get(name, []), ROOT / 'build.py')
+            lastmod = git_date(*sources.get(name, []))
             entries += f'<url><loc>{esc(loc)}</loc>' + (f'<lastmod>{lastmod}</lastmod>' if lastmod else '') + '</url>\n'
         (tmp / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + entries + '</urlset>\n', 'utf8')

@@ -1,32 +1,57 @@
-# Aris Expert: the website
+# Aris Expert: site-ul
 
-Static site, generated from the content files by `build.py` (Python 3, no dependencies).
+Site static, generat din fișierele din `continut/` de `build.py` (Python 3, fără alte pachete).
 
-## Edit the texts
-- **Pages CMS** (https://app.pagescms.org): the office edits services, the home page, the about page and contact details in forms defined in `.pages.yml`. Collaborators are invited by e-mail and need no GitHub account.
-- Or edit `continut/` directly: `birou.json` (contact details, hours, launch settings), `acasa.json`, `despre.json`, and one file per service in `continut/servicii/`.
-- Text fields accept `**bold**` and `[link](/evaluare-imobiliara/)`.
-- Amber-underlined texts (`de_completat`, `onorariu_de_completat`, `program_todo`) are placeholders the office must fill in, then delete.
+- **Previzualizare** (ascunsă de Google, cu ciorne): https://ion-stefan.github.io/aris-expert-site/
+- **Site-ul public:** pe VPS, la domeniul din `continut/birou.json`, după pașii din [`deploy/README.md`](deploy/README.md).
 
-## Build and preview
+## Unde se scriu textele
+
+- **Pages CMS** (https://app.pagescms.org): biroul editează în formulare tot ce e în `continut/`:
+  - serviciile;
+  - prima pagină, cu situațiile din deschidere;
+  - pagina „Despre birou”;
+  - articolele din Ghid;
+  - politica de confidențialitate;
+  - datele biroului.
+
+  Formularele sunt definite în `.pages.yml`. Colaboratorii sunt invitați prin e-mail și nu au nevoie de cont GitHub. Fiecare salvare este un commit, iar site-ul se publică singur în 1–3 minute.
+- **Direct în `continut/`**, pentru cine lucrează în cod. Rulați `git pull` înainte, pentru că biroul salvează din CMS.
+- **Formatare în câmpurile de text:**
+  - `**îngroșat**`;
+  - `[link](/evaluare-imobiliara/)`;
+  - `[DE CONFIRMAT: …]` pentru o notă galbenă (de completat).
+- **Notele galbene** (câmpurile `de_completat` și textele `[DE …]`) sunt lucruri pe care biroul încă trebuie să le completeze. Cât timp există, site-ul nu poate fi trecut în Google: vedeți `--productie`.
+
+## Construire și verificare locală
+
 ```bash
-python3 build.py                     # writes site/
-python3 -m http.server -d site 8000  # http://localhost:8000
+python3 build.py                      # site/ (local, cu ciorne)
+python3 -m http.server -d site 8000   # http://localhost:8000
+python3 build.py --productie --domeniu arisexpert.ro --iesire /tmp/public   # ca pe server
 ```
-The build stops with a Romanian message if a required field is empty, so a bad edit never replaces the live site.
 
-## Publish
-Repository: https://github.com/Ion-Stefan/aris-expert-site. Live (hidden from search engines): https://ion-stefan.github.io/aris-expert-site/
+Build-ul se oprește cu un mesaj în română dacă lipsește un câmp obligatoriu. Avertizează și despre linkurile stricate.
 
-This folder is that repository's clone. Pages CMS saves are commits on GitHub, so run `git pull` before editing here.
+## Ce face fiecare fișier
 
-Every push to `main` (and so every save in Pages CMS) runs `.github/workflows/publica.yml`, which builds the site and publishes it on GitHub Pages (Settings → Pages → Source: GitHub Actions).
+| Fișier | Rol |
+|---|---|
+| `build.py` | generează paginile, datele schema.org, sitemap-ul, `robots.txt`; verifică linkurile și notele galbene |
+| `static/site.css`, `static/site.js` | aspectul, animațiile, căutarea, formularele, harta, bannerul de cookie-uri (numai dacă există cod Google Analytics) |
+| `static/fonts/` | Gelasio și Libre Franklin, găzduite local (licență OFL) |
+| `static/foto/` | fotografiile; `*-600.webp` etc. sunt făcute cu `unelte/optimizeaza-foto.sh` |
+| `sabloane/harta.svg` | harta străzii Traian, din datele OpenStreetMap (ODbL) |
+| `deploy/` | serverul: `Caddyfile`, `pregateste-serverul.sh`, manualul tehnic |
+| `.github/workflows/publica.yml` | publică previzualizarea și, când există VPS-ul, site-ul public |
+| `.github/workflows/verifica.yml` | verifică site-ul public la fiecare 6 ore |
+| `unelte/` | fotografii optimizate, favicon și imaginea pentru distribuire |
 
-## Where the design comes from
-Look from direction 01 (Fațade), service finder from 02 (Situații), the about page written as a report from 03 (Raport), and the map from 14 (Hartă), as the client chose on 2026-12-16. The map in `sabloane/harta.svg` is drawn from OpenStreetMap data (ODbL); its credit is in the footer.
+## De unde vine designul
 
-## Before launch
-1. Fill in every amber note, add the privacy policy and confirm the WhatsApp number.
-2. Put the domain in `birou.json` → `domeniu` (the build then writes `CNAME`, `sitemap.xml` and `robots.txt`).
-3. Tick `indexare` so Google may list the site.
-4. Self-host the fonts and replace the Wikimedia photos with photos of the office if possible.
+- **Aspectul:** direcția 01 (Fațade).
+- **Deschiderea pornește de la situația vizitatorului:** direcția 02 (Situații) și cercetarea pe site-urile firmelor care pornesc de la ce i s-a întâmplat clientului.
+- **Pagina „Despre”:** scrisă ca un raport, din direcția 03.
+- **Harta din contact:** din direcția 14.
+
+Clientul a ales aceste direcții pe 16 decembrie 2026.

@@ -1,0 +1,33 @@
+# Checks the public site every 6 hours. If it does not answer, the run fails and GitHub e-mails
+# the person who last changed this file (GitHub sends failed scheduled runs to that person).
+# Does nothing until the VPS exists (repository variable VPS_HOST).
+name: Verifică site-ul public
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifica:
+    if: vars.VPS_HOST != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prima pagină, o pagină de serviciu, sitemap și certificat
+        run: |
+          D=$(python3 -c "import json, re; print(re.sub(r'^https?://|/.*$', '', json.load(open('continut/birou.json'))['domeniu'].strip().lower()))")
+          [ -n "$D" ] || { echo "Domeniul nu e completat în continut/birou.json"; exit 1; }
+          for path in / /despre/ /robots.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 --max-time 30 "https://$D$path")
+            echo "https://$D$path → $code"
+            [ "$code" = 200 ] || exit 1
+          done
+          # The visitor-facing certificate (Cloudflare's) must be valid for at least 14 more days.
+          end=$(echo | openssl s_client -servername "$D" -connect "$D:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          left=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "Certificatul expiră peste $left zile ($end)."
+          [ "$left" -gt 14 ]
