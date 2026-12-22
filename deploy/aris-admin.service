@@ -1,0 +1,44 @@
+# Panoul de administrare Aris Expert (/admin). Instalat de pregateste-serverul.sh.
+# Jurnalul: journalctl -u aris-admin (sau: sudo aris-admin jurnal)
+[Unit]
+Description=Panoul de administrare Aris Expert
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/srv/aris-expert/cms/server.py
+StartLimitIntervalSec=0
+
+[Service]
+User=aris
+Group=aris
+EnvironmentFile=/etc/aris-expert/env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /srv/aris-expert/cms/server.py porneste --date /var/lib/aris-expert --public /var/www/aris-expert/site --port 8090
+# Panoul se oprește singur când GitHub urcă cod nou; systemd îl pornește din nou cu codul nou.
+Restart=always
+RestartSec=2
+UMask=0022
+
+# Ce are voie să facă: să scrie numai în dosarul lui și în site-ul public.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/aris-expert /var/www/aris-expert
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

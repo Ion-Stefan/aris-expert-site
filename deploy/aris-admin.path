@@ -1,0 +1,10 @@
+# Pornește panoul când apare codul (prima publicare din GitHub). Instalat de pregateste-serverul.sh.
+[Unit]
+Description=Așteaptă codul panoului Aris Expert
+
+[Path]
+PathExists=/srv/aris-expert/cms/server.py
+Unit=aris-admin.service
+
+[Install]
+WantedBy=multi-user.target

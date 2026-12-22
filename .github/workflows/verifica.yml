@@ -16,12 +16,12 @@ jobs:
     if: vars.VPS_HOST != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Prima pagină, o pagină de serviciu, sitemap și certificat
+      - name: Prima pagină, o pagină, panoul și certificatul
+        env:
+          D: ${{ vars.DOMENIU }}
         run: |
-          D=$(python3 -c "import json, re; print(re.sub(r'^https?://|/.*$', '', json.load(open('continut/birou.json'))['domeniu'].strip().lower()))")
-          [ -n "$D" ] || { echo "Domeniul nu e completat în continut/birou.json"; exit 1; }
-          for path in / /despre/ /robots.txt; do
+          [ -n "$D" ] || { echo "Lipsește variabila DOMENIU (Settings → Variables)."; exit 1; }
+          for path in / /despre/ /robots.txt /admin/api/versiune; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 --max-time 30 "https://$D$path")
             echo "https://$D$path → $code"
             [ "$code" = 200 ] || exit 1

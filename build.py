@@ -6,8 +6,11 @@
     python3 build.py --productie       the public site for the VPS (no drafts; needs "domeniu"; when
                                        "indexare" is on, it refuses to build while placeholders remain)
     python3 build.py --iesire DIR      write somewhere other than site/
+    python3 build.py --continut DIR    read the texts from another folder (the admin panel's copy)
+    python3 build.py --raport FILE     also write the pages, placeholders and broken links as JSON
 
-The texts are edited in Pages CMS (see .pages.yml) or directly in continut/.
+The texts are edited in the admin panel (cms/server.py, at /admin on the server) or directly in
+continut/. Photos uploaded in the panel live in <continut>/foto, next to the texts.
 Text fields accept **bold**, [links](/slug/) and [DE CONFIRMAT: ...] placeholders; everything else
 is escaped. The build stops with a message in Romanian if a required field is missing, so a bad
 edit never replaces the live site.
@@ -27,8 +30,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / 'continut'
+SRC = ROOT / 'continut'   # --continut changes it
 STATIC = ROOT / 'static'
+ISTORIC = None            # git repository for the sitemap dates; --istoric, default: the one holding SRC
 
 # The only inline script. Its hash is allowed by the Content-Security-Policy in deploy/Caddyfile;
 # if you change this text, update the hash there (build.py prints it with --csp).
@@ -54,7 +58,7 @@ def load(path):
     try:
         return json.loads(path.read_text('utf8'))
     except json.JSONDecodeError as e:
-        raise Eroare(f'{path.relative_to(ROOT)} nu este un fișier JSON valid: {e}')
+        raise Eroare(f'{path.relative_to(SRC)} nu este un fișier JSON valid: {e}')
 
 
 def need(obj, where, *keys):
@@ -150,15 +154,25 @@ def jpeg_size(path):
     return None
 
 
+def foto_dirs():
+    """Photos uploaded in the admin panel first, then the ones that ship with the code."""
+    return [SRC / 'foto', STATIC / 'foto']
+
+
 def pic(up, name, alt, sizes, lazy=True, priority=False):
-    """<picture> with the WebP copies made by unelte/optimizeaza-foto.sh, or a plain <img>."""
+    """<picture> with the WebP copies (made by the admin panel or unelte/optimizeaza-foto.sh), or a plain <img>."""
     stem = Path(name).stem
-    webp = sorted(((int(m.group(1)), p.name) for p in (STATIC / 'foto').glob(f'{stem}-*.webp')
-                   if (m := re.fullmatch(rf'{re.escape(stem)}-(\d+)\.webp', p.name))))
-    jpgs = sorted(((int(m.group(1)), p.name) for p in (STATIC / 'foto').glob(f'{stem}-*.jpg')
-                   if (m := re.fullmatch(rf'{re.escape(stem)}-(\d+)\.jpg', p.name))))
+    for folder in foto_dirs():
+        webp = sorted(((int(m.group(1)), p.name) for p in folder.glob(f'{glob_escape(stem)}-*.webp')
+                       if (m := re.fullmatch(rf'{re.escape(stem)}-(\d+)\.webp', p.name))))
+        jpgs = sorted(((int(m.group(1)), p.name) for p in folder.glob(f'{glob_escape(stem)}-*.jpg')
+                       if (m := re.fullmatch(rf'{re.escape(stem)}-(\d+)\.jpg', p.name))))
+        if webp or jpgs or (folder / name).is_file():
+            break
+    else:
+        raise Eroare(f'Fotografia „{name}” nu există.')
     fallback = jpgs[-1][1] if jpgs else name
-    size = jpeg_size(STATIC / 'foto' / fallback) if fallback.lower().endswith(('.jpg', '.jpeg')) else None
+    size = jpeg_size(folder / fallback) if fallback.lower().endswith(('.jpg', '.jpeg')) else None
     wh = f' width="{size[0]}" height="{size[1]}"' if size else ''
     attrs = (' loading="lazy"' if lazy else '') + ' decoding="async"' + (' fetchpriority="high"' if priority else '')
     img = f'<img src="{up}static/foto/{fallback}"{wh} alt="{esc(alt)}"{attrs}>'
@@ -168,10 +182,25 @@ def pic(up, name, alt, sizes, lazy=True, priority=False):
     return f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}">{img}</picture>'
 
 
+def glob_escape(s):
+    return re.sub(r'([*?\[])', r'[\1]', s)
+
+
+def foto(obj, where, default_alt=''):
+    """A photo field: {"fisier": "nume.jpg", "alt": "...", "legenda": "..."}."""
+    f = obj or {}
+    if not str(f.get('fisier') or '').strip():
+        raise Eroare(f'{where}: alegeți o fotografie.')
+    if not str(f.get('alt') or default_alt).strip():
+        raise Eroare(f'{where}: descrieți fotografia (textul pentru cei care nu o văd).')
+    return f['fisier'], f.get('alt') or default_alt, f.get('legenda') or ''
+
+
 def git_date(*paths):
     """Date of the last commit that touched these files (for the sitemap); '' when unknown."""
     try:
-        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', *map(str, paths)], cwd=ROOT,
+        rel = [os.path.relpath(p, SRC) for p in paths]
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', *rel], cwd=ISTORIC or SRC,
                              capture_output=True, text=True, timeout=10)
         return out.stdout.strip() if out.returncode == 0 else ''
     except (OSError, subprocess.SubprocessError):
@@ -376,7 +405,9 @@ def page_home(b, a, services, articles, map_svg):
     prog_todo = '' if CFG['program_ld'] else todo('Zilele de lucru: de completat în „Datele biroului”', 'span', 'small')
     ld = graph(org_ld(b), {'@type': 'WebSite', '@id': CFG['base'] + '#site', 'url': CFG['base'], 'name': b['nume'],
                            'inLanguage': 'ro', 'publisher': {'@id': CFG['base'] + '#birou'}})
-    hero_img = pic(up, 'marchiza.jpg', 'Ușa cu marchiză din fier forjat a unei clădiri de pe Strada Traian', '(max-width: 900px) 100vw, 34vw', lazy=False, priority=True)
+    h_file, h_alt, h_cap = foto(a.get('foto_deschidere'), 'Prima pagină, fotografia din deschidere')
+    hero_img = pic(up, h_file, h_alt, '(max-width: 900px) 100vw, 34vw', lazy=False, priority=True)
+    l_file, l_alt, l_cap = foto(a.get('foto_lucru'), 'Prima pagină, fotografia din „Cum lucrăm”')
     return head(b, a['titlu'], a['descriere'], up, '', ld) + header(b, up, '') + f'''<main id="continut">
 <section class="hero"><div class="w hg">
 <div class="ht">
@@ -385,7 +416,7 @@ def page_home(b, a, services, articles, map_svg):
 <ul class="sit" aria-label="Situații frecvente">{sit_rows}<li class="alt"><a href="#servicii"><b>{esc(a.get("situatii_alt") or "Vedeți toate lucrările")}</b><i aria-hidden="true">↓</i></a></li></ul>
 </div>
 <aside class="hs" aria-label="Adresa și telefonul">
-<figure>{hero_img}<figcaption>Strada Traian, Constanța</figcaption>
+<figure>{hero_img}{f'<figcaption>{esc(h_cap)}</figcaption>' if h_cap else ''}
 <div class="prep" aria-hidden="true"><p>Ce pregătiți</p><ul></ul><small>Lista completă e pe pagina lucrării.</small></div></figure>
 <div class="hc"><p><b>{esc(b["nume"])}</b>{esc(b["adresa"])}, {esc(b["oras"])}<br>{esc(b.get("reper"))}</p>
 <p><a class="big" href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a><span>{esc(CFG["program"])} · <a href="https://wa.me/{esc(b["whatsapp"])}">WhatsApp</a></span></p></div>
@@ -401,7 +432,7 @@ def page_home(b, a, services, articles, map_svg):
 <p class="none" hidden aria-live="polite">Nu am găsit o lucrare potrivită. Sunați la <a href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a> sau scrieți-ne mai jos ce s-a întâmplat; vă spunem ce vi se potrivește.</p>
 {ghid}
 </section>
-<section class="lucru rv" id="lucru"><figure>{pic(up, "fatade-lat.jpg", "Trei clădiri istorice alăturate în Piața Ovidiu, Constanța", "(max-width: 900px) 100vw, 45vw")}{f'<figcaption>{esc(a["foto_legenda"])}</figcaption>' if a.get("foto_legenda") else ""}</figure><div><h2>{esc(a["lucru_titlu"])}</h2>{lucru}<p><a href="despre/">Citiți prezentarea biroului</a></p></div></section>
+<section class="lucru rv" id="lucru"><figure>{pic(up, l_file, l_alt, "(max-width: 900px) 100vw, 45vw")}{f'<figcaption>{esc(l_cap)}</figcaption>' if l_cap else ""}</figure><div><h2>{esc(a["lucru_titlu"])}</h2>{lucru}<p><a href="despre/">Citiți prezentarea biroului</a></p></div></section>
 <section class="w contact" id="contact">
 <div class="cdet rv"><h2>Contact</h2>
 <dl class="rv-s"><div><dt>Telefon</dt><dd><a class="big" href="tel:{tel_href(b["telefon"])}">{esc(b["telefon"])}</a>{tel2}</dd></div>
@@ -609,6 +640,7 @@ def page_legal(b):
     asig = f'<p>{inline(b["asigurare"], up)}</p>' if b.get('asigurare') else todo(
         'De completat: asigurătorul de răspundere profesională și acoperirea teritorială (OUG nr. 49/2009, art. 26).')
     tva = f' {esc(b["tva"])}.' if b.get('tva') else ''
+    credits = f'{inline(b["credite_foto"], up)} ' if b.get('credite_foto') else ''
     return head(b, f'Informații legale | {b["nume"]}', f'Datele de identificare ale {b["firma"]}, autorizații, tarife și soluționarea reclamațiilor.', up, 'informatii-legale/') + header(b, up, '') + f'''<main id="continut">
 <article class="w art pol">
 <div class="ah"><h1>Informații legale</h1><p class="lead">Datele pe care legea ne cere să le publicăm, într-un singur loc.</p></div>
@@ -620,7 +652,7 @@ def page_legal(b):
 <h2>Tarife</h2><p>Onorariile se stabilesc printr-o ofertă scrisă, înainte de începerea lucrării, în funcție de tipul lucrării, de volumul documentelor și de termen.{tva} La lucrările dispuse de instanță, onorariul îl stabilește instanța.</p>
 <h2>Reclamații</h2><p>Dacă nu sunteți mulțumit de o lucrare, scrieți-ne întâi la <a href="mailto:{esc(b["email"])}">{esc(b["email"])}</a>. Consumatorii pot apela și la soluționarea alternativă a litigiilor (SAL) a Autorității Naționale pentru Protecția Consumatorilor:</p>
 <p><a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="../static/anpc-sal.png" width="201" height="50" alt="ANPC: soluționarea alternativă a litigiilor" loading="lazy"></a></p>
-<h2>Fotografii și hartă</h2><p>{esc(b["credite_foto"])} Fotografiile sunt publicate sub licența <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ro" rel="noopener">CC BY-SA 4.0</a>. Harta este desenată din datele OpenStreetMap, disponibile sub licența <a href="https://www.openstreetmap.org/copyright" rel="noopener">ODbL</a>.</p>
+<h2>Fotografii și hartă</h2><p>{credits}Harta este desenată din datele OpenStreetMap (© contribuitorii OpenStreetMap), disponibile sub licența <a href="https://www.openstreetmap.org/copyright" rel="noopener">ODbL</a>.</p>
 </div>
 </article>
 </main>
@@ -683,11 +715,11 @@ def find_todos(pages):
 
 # ---------------------------------------------------------------- main
 
-def build(mode='local', out=None, domeniu=None):
+def build(mode='local', out=None, domeniu=None, raport=None):
     out = Path(out) if out else ROOT / 'site'
     b = load(SRC / 'birou.json')
     need(b, 'Datele biroului', 'nume', 'firma', 'cui', 'adresa', 'oras', 'telefon', 'whatsapp', 'email',
-         'ora_deschidere', 'ora_inchidere', 'sediu_social', 'credite_foto', 'harta_google')
+         'ora_deschidere', 'ora_inchidere', 'sediu_social', 'harta_google')
     if b.get('ga4_id') and not re.fullmatch(r'G-[A-Z0-9]{4,}', b['ga4_id']):
         raise Eroare('Datele biroului: codul Google Analytics trebuie să arate așa: G-ABC123XYZ.')
     dom = re.sub(r'^https?://|/.*$', '', (domeniu or b.get('domeniu') or '').strip().lower())
@@ -763,6 +795,10 @@ def build(mode='local', out=None, domeniu=None):
     if tmp.exists():
         shutil.rmtree(tmp)
     shutil.copytree(STATIC, tmp / 'static')
+    if (SRC / 'foto').is_dir():
+        for f in (SRC / 'foto').iterdir():
+            if f.is_file() and not f.name.startswith('.'):
+                shutil.copy(f, tmp / 'static' / 'foto' / f.name)
     shutil.copy(STATIC / 'favicon.ico', tmp / 'favicon.ico')
     for name, text in pages.items():
         (tmp / name).parent.mkdir(parents=True, exist_ok=True)
@@ -784,10 +820,19 @@ def build(mode='local', out=None, domeniu=None):
         robots += f'\nSitemap: {CFG["base"]}sitemap.xml\n'
     (tmp / 'robots.txt').write_text(robots)
 
-    check_links(pages, tmp)
+    problems = check_links(pages, tmp)
+    # Swap with two renames, so the live folder is missing only for an instant.
+    old = out.with_name(out.name + '.vechi')
+    if old.exists():
+        shutil.rmtree(old)
     if out.exists():
-        shutil.rmtree(out)
+        out.rename(old)
     tmp.rename(out)
+    if old.exists():
+        shutil.rmtree(old)
+    if raport:
+        Path(raport).write_text(json.dumps({'mod': mode, 'pagini': sorted(pages), 'note': todos, 'linkuri': problems,
+                                            'google': CFG['index'], 'domeniu': dom}, ensure_ascii=False), 'utf8')
     where = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
     note = f', {len(todos)} note galbene de completat' if todos else ''
     google = 'apare în Google' if CFG['index'] else 'ascuns de Google'
@@ -801,13 +846,20 @@ if __name__ == '__main__':
     g.add_argument('--previzualizare', action='store_true', help='previzualizarea de pe GitHub Pages')
     ap.add_argument('--iesire', help='dosarul în care se scrie site-ul (implicit site/)')
     ap.add_argument('--domeniu', help='folosește alt domeniu decât cel din continut/birou.json (pentru teste)')
+    ap.add_argument('--continut', help='dosarul cu textele (implicit continut/)')
+    ap.add_argument('--istoric', help='depozitul git din care se iau datele pentru sitemap (implicit cel al textelor)')
+    ap.add_argument('--raport', help='scrie aici, ca JSON, paginile, notele galbene și linkurile stricate')
     ap.add_argument('--csp', action='store_true', help='afișează hash-ul scriptului din <head> pentru Content-Security-Policy')
     args = ap.parse_args()
     if args.csp:
         print(INLINE_JS_HASH)
         sys.exit(0)
+    if args.continut:
+        SRC = Path(args.continut).resolve()
+    if args.istoric:
+        ISTORIC = Path(args.istoric).resolve()
     try:
-        build('productie' if args.productie else 'previzualizare' if args.previzualizare else 'local', args.iesire, args.domeniu)
+        build('productie' if args.productie else 'previzualizare' if args.previzualizare else 'local', args.iesire, args.domeniu, args.raport)
     except Eroare as e:
         print(f'Eroare: {e}', file=sys.stderr)
         sys.exit(1)

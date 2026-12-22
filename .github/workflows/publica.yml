@@ -1,12 +1,14 @@
-# Rebuilds and publishes the site after every save in Pages CMS (each save is a push to main).
+# Runs after every push to main (code changes; the texts are edited in the admin panel on the server).
 #
-#  previzualizare: always. GitHub Pages, hidden from Google, drafts included.
+#  previzualizare: always. GitHub Pages, hidden from Google, drafts included, built from the texts
+#                  in this repository (the starting texts; after launch the live texts are on the server).
 #  productie:      only once the VPS exists, i.e. when the repository variable VPS_HOST is set
-#                  (Settings → Secrets and variables → Actions → Variables). Needs the secrets
-#                  VPS_SSH_KEY and VPS_KNOWN_HOSTS. See deploy/README.md.
+#                  (Settings → Secrets and variables → Actions → Variables). Uploads the code to the
+#                  server; the admin panel restarts with it and rebuilds the public site from the
+#                  texts on the server. Needs the variable DOMENIU and the secrets VPS_SSH_KEY and
+#                  VPS_KNOWN_HOSTS. See deploy/README.md.
 #
-# If an edit breaks the build, the run fails, the live sites stay as they were, and the
-# error message (in Romanian) is in the run's log.
+# If the new code cannot build the site, the run fails and the live site stays as it was.
 name: Publică site-ul
 
 on:
@@ -55,13 +57,12 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: productie
+      url: https://${{ vars.DOMENIU }}/
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Generează site-ul public
-        run: python3 build.py --productie --iesire site-public
-      - name: Urcă site-ul pe server
+      - name: Verifică codul (site-ul public, cu textele din depozit)
+        run: python3 build.py --productie --domeniu exemplu.ro --iesire /tmp/proba
+      - name: Urcă codul pe server
         env:
           VPS_HOST: ${{ vars.VPS_HOST }}
           VPS_PORT: ${{ vars.VPS_PORT || '22' }}
@@ -71,14 +72,26 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          # The server only lets this key run rsync inside /var/www/aris-expert (rrsync), so the target is ":".
+          printf '%s\n' "$GITHUB_SHA" > versiune.txt
+          # The server only lets this key run rsync inside /srv/aris-expert (rrsync), so the target is ":".
+          # The admin panel watches versiune.txt, restarts with the new code and rebuilds the site.
           rsync -rlz --checksum --delete --delay-updates --chmod=D755,F644 \
+            --exclude=.git/ --exclude=.github/ --exclude=site/ --exclude='site-*/' --exclude=.cms-local/ --exclude=__pycache__/ \
             -e "ssh -p $VPS_PORT -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-            site-public/ "deploy@$VPS_HOST:"
+            ./ "deploy@$VPS_HOST:"
           rm -f ~/.ssh/deploy
-      - name: Verifică site-ul public
+      - name: Așteaptă panoul și verifică site-ul public
+        env:
+          DOMENIU: ${{ vars.DOMENIU }}
         run: |
-          DOMENIU=$(python3 -c "import json, re; print(re.sub(r'^https?://|/.*$', '', json.load(open('continut/birou.json'))['domeniu'].strip().lower()))")
-          sleep 5
+          [ -n "$DOMENIU" ] || { echo "Lipsește variabila DOMENIU (Settings → Variables)."; exit 1; }
+          for i in $(seq 1 30); do
+            r=$(curl -fsS --max-time 10 "https://$DOMENIU/admin/api/versiune" || true)
+            case "$r" in *"\"cod\": \"$GITHUB_SHA\""*) break ;; esac
+            sleep 5
+          done
+          echo "$r"
+          case "$r" in *"\"cod\": \"$GITHUB_SHA\""*) ;; *) echo "Panoul nu a pornit cu codul nou. Pe server: sudo aris-admin jurnal"; exit 1 ;; esac
+          case "$r" in *'"public_ok": true'*) ;; *) echo "Codul nou nu a putut genera site-ul public; vizitatorii văd versiunea veche."; exit 1 ;; esac
           curl -fsS --retry 3 --retry-delay 5 "https://$DOMENIU/" -o /tmp/acasa.html
           grep -q '<h1>' /tmp/acasa.html && echo "https://$DOMENIU/ răspunde."

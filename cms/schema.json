@@ -1,0 +1,237 @@
+{
+  "_despre": "Formularele panoului de administrare. Fiecare câmp are: nume (cheia din JSON), eticheta, tip (text, paragraf, numar, bifa, alegere, alegeri, data, lista, obiecte, foto, titlu). Opțional: obligatoriu, model + mesaj (expresie regulată), descriere, optiuni sau optiuni_din (servicii), max, max_recomandat (caractere), rand (pentru lista: text sau paragraf), campuri + rezumat (pentru obiecte), doar_admin, nota (dacă e completat, e o notă galbenă), gol (dacă e gol, e o notă galbenă: textul din checklist).",
+  "sectiuni": [
+    {
+      "id": "acasa",
+      "eticheta": "Prima pagină",
+      "tip": "fisier",
+      "fisier": "acasa.json",
+      "pagina": "",
+      "campuri": [
+        { "tip": "titlu", "eticheta": "Deschiderea" },
+        { "nume": "h1_sus", "eticheta": "Rândul mic de deasupra titlului", "tip": "text", "descriere": "Spune ce face biroul și unde, pentru Google. De exemplu: Expertize contabile, evaluări și audit în Constanța." },
+        { "nume": "h1", "eticheta": "Titlul mare", "tip": "text", "obligatoriu": true },
+        { "nume": "intro", "eticheta": "Textul de sub titlu", "tip": "paragraf", "obligatoriu": true },
+        {
+          "nume": "situatii", "eticheta": "Situațiile din deschidere", "tip": "obiecte", "rezumat": "text",
+          "descriere": "Fiecare rând duce la pagina unei lucrări. Când vizitatorul trece cu mouse-ul peste rând, vede actele de pregătit. Cel mai bine arată 5–7 rânduri.",
+          "campuri": [
+            { "nume": "text", "eticheta": "Ce i s-a întâmplat omului", "tip": "text", "obligatoriu": true, "max_recomandat": 60 },
+            { "nume": "serviciu", "eticheta": "Lucrarea la care duce", "tip": "alegere", "obligatoriu": true, "optiuni_din": "servicii" },
+            { "nume": "ancora", "eticheta": "Secțiunea din pagină (opțional)", "tip": "text", "descriere": "De exemplu impozit, pentru /evaluare-imobiliara/#impozit" },
+            { "nume": "eticheta", "eticheta": "Text evidențiat (opțional)", "tip": "text", "descriere": "Apare cu roșu sub rând, de exemplu un termen. Dacă e gol, apare numele lucrării." },
+            { "nume": "acte", "eticheta": "Actele de pregătit (opțional)", "tip": "lista", "rand": "text", "descriere": "Dacă e gol, se iau primele patru acte de pe pagina lucrării." }
+          ]
+        },
+        { "nume": "situatii_alt", "eticheta": "Ultimul rând (spre lista completă)", "tip": "text" },
+        { "nume": "foto_deschidere", "eticheta": "Fotografia din deschidere", "tip": "foto", "descriere": "Cel mai bine: o fotografie verticală a intrării în clădire." },
+        { "tip": "titlu", "eticheta": "Lista lucrărilor și căutarea" },
+        { "nume": "cautare_titlu", "eticheta": "Titlul căutării", "tip": "text", "obligatoriu": true },
+        { "nume": "cautare_intro", "eticheta": "Textul de lângă căutare", "tip": "paragraf" },
+        { "nume": "exemple", "eticheta": "Exemple de căutare", "tip": "lista", "rand": "text" },
+        { "tip": "titlu", "eticheta": "Cum lucrăm" },
+        { "nume": "lucru_titlu", "eticheta": "Titlul secțiunii", "tip": "text", "obligatoriu": true },
+        { "nume": "foto_lucru", "eticheta": "Fotografia secțiunii", "tip": "foto", "descriere": "Cel mai bine: o fotografie orizontală." },
+        { "nume": "lucru", "eticheta": "Paragrafele secțiunii", "tip": "lista", "rand": "paragraf" },
+        { "tip": "titlu", "eticheta": "Pentru Google" },
+        { "nume": "titlu", "eticheta": "Titlul pentru Google", "tip": "text", "obligatoriu": true, "max_recomandat": 60 },
+        { "nume": "descriere", "eticheta": "Descrierea pentru Google", "tip": "paragraf", "obligatoriu": true, "max_recomandat": 155 }
+      ]
+    },
+    {
+      "id": "servicii",
+      "eticheta": "Servicii",
+      "tip": "colectie",
+      "dosar": "servicii",
+      "pagina": "{slug}/",
+      "titlu": "nume",
+      "sub": "pentru",
+      "ordonare": "ordine",
+      "nou": "Adaugă un serviciu",
+      "campuri": [
+        { "tip": "titlu", "eticheta": "În listă" },
+        { "nume": "nume", "eticheta": "Numele serviciului", "tip": "text", "obligatoriu": true, "descriere": "Apare în listă, în meniu și în formular." },
+        { "nume": "pentru", "eticheta": "Pentru ce situații (apare în listă)", "tip": "text", "obligatoriu": true },
+        { "nume": "ordine", "eticheta": "Poziția în listă", "tip": "numar", "descriere": "1 este primul." },
+        { "nume": "slug", "eticheta": "Adresa paginii", "tip": "text", "obligatoriu": true, "model": "^[a-z0-9-]+$", "mesaj": "Doar litere mici fără diacritice, cifre și cratimă. De exemplu evaluare-imobiliara", "descriere": "Nu o schimbați după lansare: linkurile vechi nu vor mai funcționa.", "adresa": true },
+        { "nume": "scurt", "eticheta": "Descriere scurtă", "tip": "text" },
+        { "nume": "cuvinte", "eticheta": "Cuvinte pentru căutare", "tip": "paragraf", "descriere": "Cuvintele pe care le-ar scrie un om în căutare, fără diacritice, separate prin spațiu." },
+        { "tip": "titlu", "eticheta": "Pagina serviciului" },
+        { "nume": "h1", "eticheta": "Titlul paginii", "tip": "text", "obligatoriu": true },
+        { "nume": "intro", "eticheta": "Primul paragraf", "tip": "paragraf", "obligatoriu": true },
+        { "nume": "de_completat", "eticheta": "Notă de completat", "tip": "text", "nota": true, "descriere": "Apare subliniată cu galben. Ștergeți textul după ce ați completat informația." },
+        {
+          "nume": "sectiuni", "eticheta": "Secțiuni", "tip": "obiecte", "rezumat": "titlu",
+          "campuri": [
+            { "nume": "titlu", "eticheta": "Titlu", "tip": "text", "obligatoriu": true },
+            { "nume": "tip", "eticheta": "Cum se afișează", "tip": "alegere", "optiuni": [{ "v": "lista", "e": "Listă" }, { "v": "paragrafe", "e": "Paragrafe" }, { "v": "pasi", "e": "Pași numerotați" }] },
+            { "nume": "randuri", "eticheta": "Rânduri", "tip": "lista", "rand": "paragraf" },
+            { "nume": "evidentiat", "eticheta": "Evidențiată (fundal gri)", "tip": "bifa" },
+            { "nume": "ancora", "eticheta": "Ancoră (opțional)", "tip": "text", "descriere": "Pentru linkuri directe, de exemplu impozit dă /evaluare-imobiliara/#impozit" }
+          ]
+        },
+        { "nume": "documente", "eticheta": "Ce documente pregătiți", "tip": "lista", "rand": "text" },
+        { "nume": "primiti", "eticheta": "Ce primiți", "tip": "paragraf", "obligatoriu": true },
+        { "nume": "onorariu", "eticheta": "Onorariu", "tip": "paragraf", "obligatoriu": true },
+        { "nume": "onorariu_de_completat", "eticheta": "Notă de completat la onorariu", "tip": "text", "nota": true, "descriere": "De exemplu prețul orientativ. Ștergeți textul după ce ați completat onorariul." },
+        {
+          "nume": "intrebari", "eticheta": "Întrebări frecvente", "tip": "obiecte", "rezumat": "intrebare",
+          "campuri": [
+            { "nume": "intrebare", "eticheta": "Întrebarea", "tip": "text" },
+            { "nume": "raspuns", "eticheta": "Răspunsul", "tip": "paragraf" }
+          ]
+        },
+        { "nume": "legate", "eticheta": "Alte lucrări de recomandat", "tip": "alegeri", "optiuni_din": "servicii", "max": 3 },
+        { "tip": "titlu", "eticheta": "Pentru Google" },
+        { "nume": "titlu", "eticheta": "Titlul pentru Google", "tip": "text", "max_recomandat": 60 },
+        { "nume": "descriere", "eticheta": "Descrierea pentru Google", "tip": "paragraf", "max_recomandat": 155 }
+      ]
+    },
+    {
+      "id": "ghid",
+      "eticheta": "Ghid",
+      "tip": "colectie",
+      "dosar": "ghid",
+      "pagina": "ghid/{slug}/",
+      "titlu": "h1",
+      "sub": "verificat",
+      "stare": "stare",
+      "ordonare": "-verificat",
+      "nou": "Scrieți un articol",
+      "campuri": [
+        { "nume": "stare", "eticheta": "Starea", "tip": "alegere", "obligatoriu": true, "optiuni": [{ "v": "ciorna", "e": "Ciornă: apare numai în previzualizare" }, { "v": "publicat", "e": "Publicat: apare pe site după „Publică”" }], "implicit": "ciorna" },
+        { "nume": "h1", "eticheta": "Titlul articolului", "tip": "text", "obligatoriu": true },
+        { "nume": "slug", "eticheta": "Adresa paginii", "tip": "text", "obligatoriu": true, "model": "^[a-z0-9-]+$", "mesaj": "Doar litere mici fără diacritice, cifre și cratimă.", "descriere": "Apare ca /ghid/adresa/. Nu o schimbați după publicare.", "adresa": true },
+        { "nume": "intro", "eticheta": "Primul paragraf (răspunsul pe scurt)", "tip": "paragraf", "obligatoriu": true },
+        { "nume": "de_completat", "eticheta": "Notă de completat", "tip": "text", "nota": true, "descriere": "Apare subliniată cu galben. Ștergeți textul după ce ați completat informația." },
+        { "nume": "autor", "eticheta": "Cine a scris sau a verificat", "tip": "text", "gol": "Autorul articolului", "descriere": "De exemplu: Ioana Popescu, expert contabil. Fără numărul legitimației." },
+        { "nume": "verificat", "eticheta": "Data verificării", "tip": "data" },
+        {
+          "nume": "sectiuni", "eticheta": "Conținutul", "tip": "obiecte", "rezumat": "titlu",
+          "campuri": [
+            { "nume": "titlu", "eticheta": "Subtitlu (opțional)", "tip": "text" },
+            { "nume": "mic", "eticheta": "Subtitlu mic", "tip": "bifa" },
+            { "nume": "tip", "eticheta": "Cum se afișează", "tip": "alegere", "optiuni": [{ "v": "paragrafe", "e": "Paragrafe" }, { "v": "lista", "e": "Listă" }, { "v": "pasi", "e": "Pași numerotați" }, { "v": "tabel", "e": "Tabel (coloanele despărțite cu |, primul rând e capul de tabel)" }] },
+            { "nume": "randuri", "eticheta": "Rânduri", "tip": "lista", "rand": "paragraf" },
+            { "nume": "ancora", "eticheta": "Ancoră (opțional)", "tip": "text" }
+          ]
+        },
+        {
+          "nume": "intrebari", "eticheta": "Întrebări frecvente", "tip": "obiecte", "rezumat": "intrebare",
+          "campuri": [
+            { "nume": "intrebare", "eticheta": "Întrebarea", "tip": "text" },
+            { "nume": "raspuns", "eticheta": "Răspunsul", "tip": "paragraf" }
+          ]
+        },
+        { "nume": "surse", "eticheta": "Surse", "tip": "paragraf" },
+        { "nume": "serviciu", "eticheta": "Lucrarea legată", "tip": "alegere", "optiuni_din": "servicii" },
+        { "tip": "titlu", "eticheta": "Pentru Google" },
+        { "nume": "titlu", "eticheta": "Titlul pentru Google", "tip": "text", "obligatoriu": true, "max_recomandat": 60 },
+        { "nume": "descriere", "eticheta": "Descrierea pentru Google", "tip": "paragraf", "obligatoriu": true, "max_recomandat": 155 }
+      ]
+    },
+    {
+      "id": "despre",
+      "eticheta": "Despre birou",
+      "tip": "fisier",
+      "fisier": "despre.json",
+      "pagina": "despre/",
+      "campuri": [
+        { "nume": "h1", "eticheta": "Titlul paginii", "tip": "text", "obligatoriu": true },
+        { "nume": "intro", "eticheta": "Textul de sub titlu", "tip": "paragraf", "obligatoriu": true },
+        {
+          "nume": "introducere", "eticheta": "1. Introducere", "tip": "obiecte", "rezumat": "text",
+          "campuri": [
+            { "nume": "text", "eticheta": "Paragraf", "tip": "paragraf" },
+            { "nume": "nota", "eticheta": "Notă pe margine (opțional)", "tip": "paragraf" }
+          ]
+        },
+        {
+          "nume": "obiective", "eticheta": "3. Întrebări și răspunsuri", "tip": "obiecte", "rezumat": "intrebare",
+          "campuri": [
+            { "nume": "intrebare", "eticheta": "Întrebarea", "tip": "paragraf" },
+            { "nume": "raspuns", "eticheta": "Răspunsul", "tip": "paragraf" },
+            { "nume": "nota", "eticheta": "Notă pe margine (opțional)", "tip": "paragraf" }
+          ]
+        },
+        { "nume": "concluzii", "eticheta": "5. Concluzii", "tip": "lista", "rand": "paragraf" },
+        { "tip": "titlu", "eticheta": "Pentru Google" },
+        { "nume": "titlu", "eticheta": "Titlul pentru Google", "tip": "text", "max_recomandat": 60 },
+        { "nume": "descriere", "eticheta": "Descrierea pentru Google", "tip": "paragraf", "max_recomandat": 155 }
+      ]
+    },
+    {
+      "id": "birou",
+      "eticheta": "Datele biroului",
+      "tip": "fisier",
+      "fisier": "birou.json",
+      "pagina": "informatii-legale/",
+      "campuri": [
+        { "tip": "titlu", "eticheta": "Contact" },
+        { "nume": "telefon", "eticheta": "Telefon principal", "tip": "text", "obligatoriu": true, "descriere": "Apare sus pe fiecare pagină." },
+        { "nume": "telefon_2", "eticheta": "Al doilea telefon (opțional)", "tip": "text" },
+        { "nume": "whatsapp", "eticheta": "Numărul de WhatsApp", "tip": "text", "obligatoriu": true, "model": "^40[0-9]{9}$", "mesaj": "Scrieți numărul cu 40 în față, fără spații. De exemplu 40725944545" },
+        { "nume": "email", "eticheta": "E-mail principal", "tip": "text", "obligatoriu": true, "model": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "mesaj": "Adresa de e-mail nu pare corectă.", "descriere": "Aici ajung mesajele din formular." },
+        { "nume": "email_2", "eticheta": "Al doilea e-mail (opțional)", "tip": "text" },
+        { "tip": "titlu", "eticheta": "Program și adresă" },
+        { "nume": "program_zile", "eticheta": "Zilele de lucru", "tip": "alegeri", "gol": "Zilele de lucru", "optiuni": [{ "v": "luni", "e": "Luni" }, { "v": "marti", "e": "Marți" }, { "v": "miercuri", "e": "Miercuri" }, { "v": "joi", "e": "Joi" }, { "v": "vineri", "e": "Vineri" }, { "v": "sambata", "e": "Sâmbătă" }, { "v": "duminica", "e": "Duminică" }] },
+        { "nume": "ora_deschidere", "eticheta": "Ora de deschidere", "tip": "text", "obligatoriu": true, "model": "^[0-2][0-9]:[0-5][0-9]$", "mesaj": "Scrieți ora așa: 10:00" },
+        { "nume": "ora_inchidere", "eticheta": "Ora de închidere", "tip": "text", "obligatoriu": true, "model": "^[0-2][0-9]:[0-5][0-9]$", "mesaj": "Scrieți ora așa: 18:00" },
+        { "nume": "adresa", "eticheta": "Adresa biroului", "tip": "text", "obligatoriu": true },
+        { "nume": "oras", "eticheta": "Orașul", "tip": "text", "obligatoriu": true },
+        { "nume": "judet", "eticheta": "Județul", "tip": "text" },
+        { "nume": "cod_postal", "eticheta": "Codul poștal al biroului", "tip": "text" },
+        { "nume": "reper", "eticheta": "Reper", "tip": "text" },
+        { "nume": "harta_google", "eticheta": "Link Google Maps", "tip": "text", "obligatoriu": true, "model": "^https://", "mesaj": "Linkul trebuie să înceapă cu https://" },
+        { "nume": "lat", "eticheta": "Latitudine (Google Maps)", "tip": "text", "model": "^$|^4[34]\\.[0-9]+$", "mesaj": "De exemplu 44.17652", "descriere": "În Google Maps, clic dreapta pe intrarea biroului: primul număr, de exemplu 44.17652" },
+        { "nume": "lng", "eticheta": "Longitudine (Google Maps)", "tip": "text", "model": "^$|^2[89]\\.[0-9]+$", "mesaj": "De exemplu 28.65321", "descriere": "Al doilea număr, de exemplu 28.65321" },
+        { "tip": "titlu", "eticheta": "Firma (date cerute de lege)" },
+        { "nume": "nume", "eticheta": "Numele afișat", "tip": "text", "obligatoriu": true },
+        { "nume": "firma", "eticheta": "Numele firmei", "tip": "text", "obligatoriu": true },
+        { "nume": "cui", "eticheta": "CUI", "tip": "text", "obligatoriu": true },
+        { "nume": "sediu_social", "eticheta": "Sediul social", "tip": "text", "obligatoriu": true },
+        { "nume": "nr_reg_com", "eticheta": "Nr. de ordine în Registrul Comerțului", "tip": "text", "gol": "Nr. de ordine în Registrul Comerțului", "descriere": "De exemplu J13/1234/2024 sau codul EUID. Obligatoriu pe site (Legea 31/1990, art. 74)." },
+        { "nume": "capital_social", "eticheta": "Capital social", "tip": "text", "gol": "Capitalul social", "descriere": "De exemplu 200 lei. Obligatoriu pe site pentru SRL (Legea 31/1990, art. 74)." },
+        { "nume": "tva", "eticheta": "TVA", "tip": "text", "gol": "Plătitor sau neplătitor de TVA", "descriere": "De exemplu: Plătitor de TVA, cod RO49454557. Sau: Firma nu este plătitoare de TVA." },
+        { "nume": "organizatii", "eticheta": "Profesii și organisme profesionale", "tip": "paragraf", "gol": "Profesiile și organismele profesionale", "descriere": "Pentru fiecare profesie: titlul, România, organismul (CECCAR, ANEVAR, ASPAAS, CCF, UNPIR) și linkul la regulile profesiei. Fără numerele legitimațiilor. Legea 365/2002, art. 5." },
+        { "nume": "asigurare", "eticheta": "Asigurarea de răspundere profesională", "tip": "paragraf", "gol": "Asigurarea de răspundere profesională", "descriere": "Asigurătorul și acoperirea teritorială (OUG 49/2009, art. 26)." },
+        { "nume": "autorizatii", "eticheta": "Autorizațiile firmei (opțional)", "tip": "lista", "rand": "text", "descriere": "Lăsați gol dacă nu vreți să le afișați. Dacă un jurist vă spune că trebuie: câte un rând cu autorizația firmei, emitentul, seria și numărul (Ordinul ANPC 225/2023). Nu legitimațiile personale." },
+        { "tip": "titlu", "eticheta": "Pe alte site-uri" },
+        { "nume": "profiluri", "eticheta": "Profilurile firmei pe alte site-uri", "tip": "lista", "rand": "text", "descriere": "Linkuri complete: profilul Google Business, pagina de Facebook. Ajută Google să lege informațiile." },
+        { "tip": "titlu", "eticheta": "Pe toate paginile" },
+        { "nume": "pasi", "eticheta": "Pașii „Cum lucrăm” (pe paginile serviciilor și la Despre)", "tip": "lista", "rand": "text" },
+        { "nume": "credite_foto", "eticheta": "Autorii fotografiilor", "tip": "paragraf", "descriere": "Apare la Informații legale. Obligatoriu cât timp site-ul folosește fotografii de pe Wikimedia; dacă le înlocuiți pe toate cu fotografii proprii, îl puteți șterge." },
+        { "tip": "titlu", "eticheta": "Site și Google (doar administratorul)" },
+        { "nume": "domeniu", "eticheta": "Domeniul site-ului", "tip": "text", "doar_admin": true, "model": "^$|^[a-z0-9.-]+\\.[a-z]{2,}$", "mesaj": "Fără https și fără www, de exemplu arisexpert.ro", "descriere": "De exemplu arisexpert.ro, fără https și fără www." },
+        { "nume": "indexare", "eticheta": "Site-ul apare în Google", "tip": "bifa", "doar_admin": true, "descriere": "Bifați doar la lansare. Publicarea se oprește cât timp mai sunt note galbene pe site-ul public." },
+        { "nume": "ga4_id", "eticheta": "Codul Google Analytics (opțional)", "tip": "text", "doar_admin": true, "model": "^(G-[A-Z0-9]{4,})?$", "mesaj": "Codul arată așa: G-ABC123XYZ", "descriere": "Lăsați gol dacă nu folosiți Google Analytics. Dacă îl completați, site-ul afișează bannerul de cookie-uri." },
+        { "nume": "google_verificare", "eticheta": "Cod de verificare Google Search Console (opțional)", "tip": "text", "doar_admin": true, "descriere": "Numai dacă verificați site-ul prin eticheta HTML. Recomandat: verificarea prin DNS, în Cloudflare." }
+      ]
+    },
+    {
+      "id": "confidentialitate",
+      "eticheta": "Politica de confidențialitate",
+      "tip": "fisier",
+      "fisier": "confidentialitate.json",
+      "pagina": "politica-de-confidentialitate/",
+      "campuri": [
+        { "nume": "h1", "eticheta": "Titlul", "tip": "text", "obligatoriu": true },
+        { "nume": "actualizat", "eticheta": "Data actualizării", "tip": "data" },
+        { "nume": "de_completat", "eticheta": "Notă de completat", "tip": "text", "nota": true },
+        {
+          "nume": "sectiuni", "eticheta": "Secțiuni", "tip": "obiecte", "rezumat": "titlu",
+          "descriere": "În text puteți folosi {firma}, {cui}, {sediu_social}, {adresa}, {email} și {telefon}: se completează singure.",
+          "campuri": [
+            { "nume": "titlu", "eticheta": "Titlu", "tip": "text" },
+            { "nume": "tip", "eticheta": "Cum se afișează", "tip": "alegere", "optiuni": [{ "v": "paragrafe", "e": "Paragrafe" }, { "v": "lista", "e": "Listă" }] },
+            { "nume": "randuri", "eticheta": "Rânduri", "tip": "lista", "rand": "paragraf" },
+            { "nume": "ancora", "eticheta": "Ancoră", "tip": "text" },
+            { "nume": "doar_cu_ga", "eticheta": "Apare doar dacă folosim Google Analytics", "tip": "bifa" },
+            { "nume": "doar_fara_ga", "eticheta": "Apare doar dacă NU folosim Google Analytics", "tip": "bifa" }
+          ]
+        },
+        { "nume": "descriere", "eticheta": "Descrierea pentru Google", "tip": "paragraf", "max_recomandat": 155 }
+      ]
+    }
+  ]
+}

@@ -58,7 +58,11 @@
     }
   ],
   "situatii_alt": "Altă situație? Vedeți toate lucrările",
-  "foto_legenda": "Piața Ovidiu, la câteva minute de mers pe jos de birou.",
+  "foto_deschidere": {
+    "fisier": "marchiza.jpg",
+    "alt": "Ușa cu marchiză din fier forjat a unei clădiri de pe Strada Traian",
+    "legenda": "Strada Traian, Constanța"
+  },
   "cautare_titlu": "Toate lucrările",
   "cautare_intro": "Scrieți cu cuvintele dumneavoastră sau alegeți din listă. Fiecare lucrare are o pagină cu ce cuprinde, ce documente pregătiți și cum se stabilește onorariul.",
   "exemple": [
@@ -71,6 +75,11 @@
     "utilaje"
   ],
   "lucru_titlu": "Întâi citim documentele. Apoi vorbim despre onorariu.",
+  "foto_lucru": {
+    "fisier": "fatade-lat.jpg",
+    "alt": "Trei clădiri istorice alăturate în Piața Ovidiu, Constanța",
+    "legenda": "Piața Ovidiu, la câteva minute de mers pe jos de birou."
+  },
   "lucru": [
     "Ne sunați sau ne scrieți în câteva rânduri despre ce este vorba. Vă spunem dacă vă putem ajuta și ce acte ne trebuie ca să ne dăm seama de volumul lucrării.",
     "După ce le vedem, primiți o propunere scrisă: **ce facem, până când și cât costă**. Lucrarea începe după ce o acceptați.",

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Comenzi pentru panoul de administrare Aris Expert. Se rulează cu sudo pe server.
+#   sudo aris-admin utilizator --email ana@exemplu.ro --nume "Ana Popescu" --rol admin|editor
+#        creează contul sau îi dă o parolă temporară nouă (afișată o singură dată)
+#   sudo aris-admin utilizatori     lista conturilor
+#   sudo aris-admin jurnal          ultimele 100 de rânduri din jurnalul panoului
+#   sudo aris-admin reporneste      repornește panoul (regenerează și site-ul public)
+set -euo pipefail
+cmd=${1:-}
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  utilizator|utilizatori)
+    cd /var/lib/aris-expert
+    exec sudo -u aris env PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 /srv/aris-expert/cms/server.py "$cmd" --date /var/lib/aris-expert "$@" ;;
+  jurnal) exec journalctl -u aris-admin -n 100 --no-pager ;;
+  reporneste) exec systemctl restart aris-admin ;;
+  *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

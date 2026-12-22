@@ -7,27 +7,30 @@ Site static, generat din fișierele din `continut/` de `build.py` (Python 3, fă
 
 ## Unde se scriu textele
 
-- **Pages CMS** (https://app.pagescms.org): biroul editează în formulare tot ce e în `continut/`:
-  - serviciile;
+- **Panoul de administrare** (`https://DOMENIU/admin`, codul în `cms/`): biroul editează în formulare tot ce e în `continut/`:
   - prima pagină, cu situațiile din deschidere;
+  - serviciile și articolele din Ghid;
   - pagina „Despre birou”;
-  - articolele din Ghid;
+  - datele biroului;
   - politica de confidențialitate;
-  - datele biroului.
+  - fotografiile.
 
-  Formularele sunt definite în `.pages.yml`. Colaboratorii sunt invitați prin e-mail și nu au nevoie de cont GitHub. Fiecare salvare este un commit, iar site-ul se publică singur în 1–3 minute.
-- **Direct în `continut/`**, pentru cine lucrează în cod. Rulați `git pull` înainte, pentru că biroul salvează din CMS.
+  Ce se salvează e o ciornă, vizibilă în previzualizarea panoului. „Publică” o pune pe site în câteva secunde. Fiecare publicare rămâne în Istoric și poate fi readusă.
+
+  Formularele sunt definite în `cms/schema.json`. Pe server, textele stau în `/var/lib/aris-expert/continut`, un depozit git separat (vedeți [`deploy/README.md`](deploy/README.md)).
+- **`continut/` din acest repository** are textele de pornire: cu ele pornește un server nou și din ele se face previzualizarea de pe GitHub Pages. După lansare, textele reale sunt cele din panou.
 - **Formatare în câmpurile de text:**
   - `**îngroșat**`;
   - `[link](/evaluare-imobiliara/)`;
   - `[DE CONFIRMAT: …]` pentru o notă galbenă (de completat).
-- **Notele galbene** (câmpurile `de_completat` și textele `[DE …]`) sunt lucruri pe care biroul încă trebuie să le completeze. Cât timp există, site-ul nu poate fi trecut în Google: vedeți `--productie`.
+- **Notele galbene** (câmpurile „Notă de completat” și textele `[DE …]`) sunt lucruri pe care biroul încă trebuie să le completeze. Panoul le listează la „De completat”. Cât timp există, site-ul nu poate fi trecut în Google: vedeți `--productie`.
 
 ## Construire și verificare locală
 
 ```bash
 python3 build.py                      # site/ (local, cu ciorne)
 python3 -m http.server -d site 8000   # http://localhost:8000
+python3 cms/server.py --dev           # panoul, local: http://127.0.0.1:8090/admin/ (contul apare în consolă)
 python3 build.py --productie --domeniu arisexpert.ro --iesire /tmp/public   # ca pe server
 ```
 
@@ -42,8 +45,9 @@ Build-ul se oprește cu un mesaj în română dacă lipsește un câmp obligator
 | `static/fonts/` | Gelasio și Libre Franklin, găzduite local (licență OFL) |
 | `static/foto/` | fotografiile; `*-600.webp` etc. sunt făcute cu `unelte/optimizeaza-foto.sh` |
 | `sabloane/harta.svg` | harta străzii Traian, din datele OpenStreetMap (ODbL) |
-| `deploy/` | serverul: `Caddyfile`, `pregateste-serverul.sh`, manualul tehnic |
-| `.github/workflows/publica.yml` | publică previzualizarea și, când există VPS-ul, site-ul public |
+| `cms/` | panoul de administrare: `server.py` (Python, fără pachete în plus; fotografiile folosesc `python3-pil`), `schema.json` (formularele), `admin/` (interfața) |
+| `deploy/` | serverul: `Caddyfile`, `pregateste-serverul.sh`, serviciul `aris-admin`, manualul tehnic |
+| `.github/workflows/publica.yml` | publică previzualizarea și, când există VPS-ul, urcă acolo codul |
 | `.github/workflows/verifica.yml` | verifică site-ul public la fiecare 6 ore |
 | `unelte/` | fotografii optimizate, favicon și imaginea pentru distribuire |
 

@@ -2,3 +2,4 @@ site/
 site.tmp/
 site-*/
 __pycache__/
+.cms-local/
